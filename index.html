@@ -2,1276 +2,1033 @@
 <html lang="no" data-lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Data Whip — AI-operativsystem bygget for bedriften</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Whip — AI-operativsystem for bedrifter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-*, *::before, *::after {
-  box-sizing: border-box;
+*,*::before,*::after{box-sizing:border-box}
+
+:root{
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+
+  /* Nordic Industrial-Editorial Palette with Explicit Box Borders */
+  --bg:#F7F6F2;
+  --surface:#FFFFFF;
+  --surface-alt:#EFECE6;
+  --fg:#181A18;
+  --muted:#4D5350;
+  --line:#D5D0C5;
+  --line-strong:#B8B1A3;
+
+  --primary:#0F5C4C;
+  --primary-soft:#E2EFEA;
+  --primary-border:#9EC8BC;
+  --primary-fg:#FFFFFF;
+
+  --amber:#B85D19;
+  --amber-soft:#FAECE0;
+  --amber-border:#DFB08C;
+
+  --font-display:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+
+  --radius:8px;
+  --pill:6px;
+  --shadow:0 1px 2px rgba(24,26,24,.05), 0 4px 14px rgba(24,26,24,.04);
 }
 
-:root {
-  color-scheme: light;
-  --bg: #F7F6F2;
-  --surface: #FFFFFF;
-  --surface-alt: #EFECE4;
-  --fg: #141B19;
-  --muted: #52605C;
-  --line: #DEDBD2;
-  --primary: #0F5C4C;
-  --primary-soft: #E3F0EC;
-  --primary-fg: #FFFFFF;
-  --amber: #B85D19;
-  --amber-soft: #FAEDE2;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --radius: 8px;
-  --pill: 6px;
-  --shadow: 0 1px 2px rgba(20, 27, 25, 0.04), 0 6px 18px rgba(20, 27, 25, 0.035);
-}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101413;
+    --surface:#171D1B;
+    --surface-alt:#1F2724;
+    --fg:#F1F4F3;
+    --muted:#A3ADA9;
+    --line:#2E3834;
+    --line-strong:#43524C;
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111514;
-    --surface: #181F1D;
-    --surface-alt: #212A27;
-    --fg: #EDF1EF;
-    --muted: #9AA8A3;
-    --line: #2C3935;
-    --primary: #38B297;
-    --primary-soft: #13312A;
-    --primary-fg: #081814;
-    --amber: #E58D45;
-    --amber-soft: #312012;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-    color-scheme: dark;
+    --primary:#2EC49E;
+    --primary-soft:#14302A;
+    --primary-border:#256354;
+    --primary-fg:#0A1412;
+
+    --amber:#E58A45;
+    --amber-soft:#2E1F14;
+    --amber-border:#6E4323;
+    --shadow:0 2px 12px rgba(0,0,0,.38);
+    color-scheme:dark;
   }
 }
 
-:root[data-theme="dark"] {
-  --bg: #111514;
-  --surface: #181F1D;
-  --surface-alt: #212A27;
-  --fg: #EDF1EF;
-  --muted: #9AA8A3;
-  --line: #2C3935;
-  --primary: #38B297;
-  --primary-soft: #13312A;
-  --primary-fg: #081814;
-  --amber: #E58D45;
-  --amber-soft: #312012;
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  color-scheme: dark;
+:root[data-theme="dark"]{
+  --bg:#101413;
+  --surface:#171D1B;
+  --surface-alt:#1F2724;
+  --fg:#F1F4F3;
+  --muted:#A3ADA9;
+  --line:#2E3834;
+  --line-strong:#43524C;
+
+  --primary:#2EC49E;
+  --primary-soft:#14302A;
+  --primary-border:#256354;
+  --primary-fg:#0A1412;
+
+  --amber:#E58A45;
+  --amber-soft:#2E1F14;
+  --amber-border:#6E4323;
+  --shadow:0 2px 12px rgba(0,0,0,.38);
+  color-scheme:dark;
 }
 
 /* Bilingual visibility control */
-html[data-lang="no"] .lang-en { display: none !important; }
-html[data-lang="en"] .lang-no { display: none !important; }
+html[data-lang="no"] .lang-en{display:none!important}
+html[data-lang="en"] .lang-no{display:none!important}
 
-html {
-  scroll-behavior: smooth;
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.64;
+  overflow-x:hidden;
+  transition:background .18s ease,color .18s ease;
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
-  overflow-x: hidden;
-  transition: background 0.18s ease, color 0.18s ease;
-}
+a{color:var(--primary);text-underline-offset:3px}
+a:hover{opacity:.85}
 
-a {
-  color: var(--primary);
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  opacity: 0.85;
-}
-
-.wrap {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: max(84px, env(safe-area-inset-bottom, 0px));
+.wrap{
+  max-width:1020px;
+  margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-block:14px 84px;
 }
 
 /* Sticky Top Navigation Bar */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  padding: 13px 0;
-  margin-bottom: 36px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--pill);
-  background: var(--primary);
-  color: var(--primary-fg);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.84rem;
-  display: grid;
-  place-items: center;
-  letter-spacing: -0.04em;
-  flex-shrink: 0;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.brand-name {
-  font-weight: 800;
-  font-size: 1.05rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-}
-
-.brand-sub {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
-}
-
-.top-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.jump-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-}
-
-.jump-links a {
-  font: 500 0.77rem/1.2 var(--font-sans);
-  text-decoration: none;
-  padding: 7px 9px;
-  border-radius: var(--pill);
-  border: 1px solid transparent;
-  color: var(--muted);
-  transition: all 0.15s ease;
-}
-
-.jump-links a:hover {
-  color: var(--fg);
-  background: var(--surface);
-  border-color: var(--line);
-}
-
-.theme-btn {
-  font: 500 0.75rem/1.2 var(--font-mono);
-  padding: 7px 11px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--fg);
-  cursor: pointer;
-}
-
-.theme-btn:hover {
-  border-color: var(--primary);
-}
-
-.lang-seg {
-  display: inline-flex;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--pill);
-  padding: 2px;
-}
-
-.lang-btn {
-  font: 600 0.76rem/1.2 var(--font-sans);
-  padding: 6px 11px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.lang-btn[aria-pressed="true"] {
-  background: var(--primary);
-  color: var(--primary-fg);
-}
-
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-/* HERO SECTION */
-.hero {
-  margin-bottom: 48px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary);
-  padding: 5px 12px;
-  border-radius: var(--pill);
-  margin: 0 0 18px;
-}
-
-.hero h1 {
-  font-weight: 800;
-  font-size: clamp(2.3rem, 5.4vw, 3.5rem);
-  line-height: 1.07;
-  letter-spacing: -0.03em;
-  margin: 0 0 18px;
-  text-wrap: balance;
-}
-
-.hero .lead {
-  font-size: 1.14rem;
-  line-height: 1.64;
-  color: var(--fg);
-  margin: 0 0 28px;
-  max-width: 76ch;
-}
-
-.hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 760px) {
-  .hero-metrics {
-    grid-template-columns: 1fr;
-  }
-}
-
-.h-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
-}
-
-.h-card.amber {
-  border-left-color: var(--amber);
-}
-
-.h-val {
-  font-family: var(--font-mono);
-  font-size: 1.52rem;
-  font-weight: 700;
-  color: var(--primary);
-  line-height: 1.15;
-  margin-bottom: 7px;
-}
-
-.h-card.amber .h-val {
-  color: var(--amber);
-}
-
-.h-desc {
-  font-size: 0.91rem;
-  line-height: 1.52;
-  color: var(--fg);
-  font-weight: 500;
-}
-
-/* Sections & Typography */
-section {
-  scroll-margin-top: 84px;
-  margin-bottom: 50px;
-  padding-bottom: 38px;
-  border-bottom: 1px solid var(--line);
-}
-
-section:last-of-type {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.sec-tag {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin: 0 0 6px;
-}
-
-h2 {
-  font-weight: 700;
-  font-size: 1.62rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
-  text-wrap: balance;
-}
-
-h3 {
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 1.3;
-  margin: 0 0 6px;
-}
-
-p {
-  font-size: 1rem;
-  line-height: 1.66;
-  color: var(--muted);
-  margin: 0 0 15px;
-  max-width: 76ch;
-}
-
-p.strong-lead {
-  font-size: 1.08rem;
-  font-weight: 500;
-  color: var(--fg);
-}
-
-p strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-/* SECTION 1: LOSS METRICS GRID */
-.loss-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 20px 0 6px;
-}
-
-@media (max-width: 680px) {
-  .loss-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.loss-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--amber);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
-}
-
-.loss-card.proj {
-  border-top-color: var(--primary);
-}
-
-.loss-cat {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin-bottom: 5px;
-}
-
-.loss-card.proj .loss-cat {
-  color: var(--primary);
-}
-
-.loss-num {
-  font-family: var(--font-mono);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--fg);
-  line-height: 1.15;
-  margin-bottom: 8px;
-}
-
-.loss-card p {
-  font-size: 0.93rem;
-  line-height: 1.56;
-  margin: 0 0 9px;
-  color: var(--fg);
-  max-width: none;
-}
-
-.loss-src {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--muted);
-}
-
-/* SECTION 2: BESPOKE BUILD VS OFF-THE-SHELF */
-.pillars-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0 22px;
-}
-
-@media (max-width: 760px) {
-  .pillars-3 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pillar-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 18px 19px;
-  box-shadow: var(--shadow);
-}
-
-.pillar-card.amber {
-  border-top-color: var(--amber);
-}
-
-.pillar-num {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 6px;
-}
-
-.pillar-card.amber .pillar-num {
-  color: var(--amber);
-}
-
-.pillar-card p {
-  font-size: 0.92rem;
-  line-height: 1.56;
-  color: var(--fg);
-  margin: 0;
-  max-width: none;
-}
-
-.cmp-wrap {
-  overflow-x: auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin: 16px 0 6px;
-}
-
-.cmp-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 580px;
-}
-
-.cmp-table th,
-.cmp-table td {
-  text-align: left;
-  vertical-align: top;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.cmp-table th {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: var(--surface-alt);
-  color: var(--muted);
-}
-
-.cmp-table th.dw-col {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.cmp-table td.dim-col {
-  font-weight: 700;
-  color: var(--fg);
-  width: 24%;
-}
-
-.cmp-table td.old-col {
-  color: var(--muted);
-  width: 36%;
-}
-
-.cmp-table td.dw-col {
-  background: var(--primary-soft);
-  color: var(--fg);
-  font-weight: 500;
-  width: 40%;
-}
-
-.cmp-table tr:last-child td {
-  border-bottom: 0;
-}
-
-/* SECTION 3: OPERATING MODEL & ARCHITECTURE */
-.two-pillars {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 18px 0 22px;
-}
-
-@media (max-width: 680px) {
-  .two-pillars {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pillar-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--amber);
-  border-radius: var(--radius);
-  padding: 19px 21px;
-  box-shadow: var(--shadow);
-}
-
-.pillar-box.tools {
-  border-left-color: var(--primary);
-}
-
-.pillar-k {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin-bottom: 5px;
-}
-
-.pillar-box.tools .pillar-k {
-  color: var(--primary);
-}
-
-.pillar-box p {
-  font-size: 0.94rem;
-  line-height: 1.58;
-  color: var(--fg);
-  margin: 0;
-  max-width: none;
-}
-
-.fig {
-  overflow-x: auto;
-  margin: 16px 0 26px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px 14px;
-  box-shadow: var(--shadow);
-}
-
-.fig svg {
-  display: block;
-  width: 100%;
-  min-width: 620px;
-  height: auto;
-  margin: 0 auto;
+.topbar{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:40;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:11px 16px;
+  margin-bottom:30px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:var(--shadow);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+.brand-mark{
+  width:34px;
+  height:34px;
+  border-radius:var(--pill);
+  background:var(--primary);
+  color:var(--primary-fg);
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:.82rem;
+  display:grid;
+  place-items:center;
+  letter-spacing:-0.03em;
+}
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.brand-name{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:.98rem;
+  line-height:1.15;
+  letter-spacing:.04em;
+  color:var(--fg);
+}
+.brand-sub{
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--primary);
+}
+
+.top-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+
+.jump-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+}
+.jump-links a{
+  font:500 .78rem/1.2 var(--font-body);
+  text-decoration:none;
+  padding:7px 9px;
+  border-radius:var(--pill);
+  border:1px solid transparent;
+  color:var(--muted);
+  transition:all .15s ease;
+}
+.jump-links a:hover{
+  color:var(--fg);
+  background:var(--surface-alt);
+  border-color:var(--line);
+}
+
+.theme-btn{
+  font:500 .74rem/1.2 var(--font-mono);
+  padding:7px 11px;
+  border-radius:var(--pill);
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+  color:var(--fg);
+  cursor:pointer;
+}
+.theme-btn:hover{border-color:var(--primary)}
+
+.lang-seg{
+  display:inline-flex;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--pill);
+  padding:2px;
+}
+.lang-btn{
+  font:600 .74rem/1.2 var(--font-mono);
+  padding:6px 10px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.lang-btn[aria-pressed="true"]{
+  background:var(--primary);
+  color:var(--primary-fg);
+}
+
+button:focus-visible,a:focus-visible{
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+
+/* Hero Section */
+.hero{
+  margin-bottom:44px;
+  padding-bottom:34px;
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.73rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--primary);
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  padding:5px 11px;
+  border-radius:var(--pill);
+  margin:0 0 14px;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(2.2rem,4.9vw,3.25rem);
+  line-height:1.1;
+  letter-spacing:-0.03em;
+  margin:0 0 12px;
+  text-wrap:balance;
+}
+.hero .subtitle{
+  font-size:1.16rem;
+  font-weight:600;
+  line-height:1.5;
+  color:var(--fg);
+  margin:0 0 18px;
+  max-width:74ch;
+}
+
+/* Prominent Bordered Callout Box in Hero */
+.hero-callout{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--primary);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  margin:0 0 22px;
+  box-shadow:var(--shadow);
+}
+.hero-callout-kicker{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--primary);
+  margin-bottom:6px;
+}
+.hero-callout p{
+  font-size:.98rem;
+  line-height:1.62;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+
+/* 3 Bordered KPI Metric Boxes */
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:760px){.proof-grid{grid-template-columns:1fr}}
+
+.proof-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--primary);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.proof-card.amber-top{border-top-color:var(--amber)}
+.proof-title{
+  font-family:var(--font-mono);
+  font-size:1.45rem;
+  font-weight:700;
+  color:var(--primary);
+  line-height:1.15;
+  margin-bottom:8px;
+}
+.proof-card.amber-top .proof-title{color:var(--amber)}
+.proof-card p{
+  font-size:.91rem;
+  line-height:1.54;
+  margin:0;
+  color:var(--fg);
+  max-width:none;
+}
+
+/* Sections */
+section{
+  scroll-margin-top:84px;
+  margin-bottom:50px;
+  padding-bottom:40px;
+  border-bottom:1px solid var(--line);
+}
+section:last-of-type{
+  border-bottom:0;
+  padding-bottom:0;
+}
+.sec-tag{
+  font-family:var(--font-mono);
+  font-size:.71rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin:0 0 5px;
+}
+h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.64rem;
+  line-height:1.22;
+  letter-spacing:-0.02em;
+  margin:0 0 12px;
+  text-wrap:balance;
+}
+h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.12rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+p{
+  font-size:.99rem;
+  line-height:1.66;
+  color:var(--muted);
+  margin:0 0 15px;
+  max-width:76ch;
+}
+p.strong-lead{
+  font-size:1.06rem;
+  font-weight:500;
+  color:var(--fg);
+}
+p strong{color:var(--fg);font-weight:600}
+
+/* Section 01: 4 Bordered Problem KPI Cards */
+.kpi-grid-4{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0 6px;
+}
+@media (max-width:880px){.kpi-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpi-grid-4{grid-template-columns:1fr}}
+
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--amber);
+  border-radius:var(--radius);
+  padding:18px 18px;
+  box-shadow:var(--shadow);
+}
+.kpi-num{
+  font-family:var(--font-mono);
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--amber);
+  line-height:1.15;
+  margin-bottom:8px;
+}
+.kpi-card p{
+  font-size:.89rem;
+  line-height:1.54;
+  margin:0;
+  color:var(--fg);
+  max-width:none;
+}
+
+/* Section 02: The Duo Role Cards & 4 Benchmark Mini-Cards */
+.duo-roles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:18px 0 20px;
+}
+@media (max-width:700px){.duo-roles{grid-template-columns:1fr}}
+
+.role-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--amber);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+}
+.role-card.tech-role{border-top-color:var(--primary)}
+.role-tag{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:5px;
+}
+.role-card.tech-role .role-tag{color:var(--primary)}
+.role-card ul{
+  padding-left:1.2em;
+  margin:10px 0 0;
+}
+.role-card li{
+  font-size:.92rem;
+  line-height:1.56;
+  color:var(--fg);
+  margin-bottom:8px;
+}
+.role-card li:last-child{margin-bottom:0}
+
+.validation-panel{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 22px;
+}
+.val-header{
+  margin-bottom:14px;
+}
+.val-kicker{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:4px;
+}
+.val-grid-4{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+@media (max-width:740px){.val-grid-4{grid-template-columns:1fr}}
+
+.val-mini-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--primary);
+  border-radius:var(--radius);
+  padding:15px 17px;
+  box-shadow:var(--shadow);
+}
+.val-mini-card.amber-left{border-left-color:var(--amber)}
+.val-mini-head{
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:5px;
+}
+.val-mini-card.amber-left .val-mini-head{color:var(--amber)}
+.val-mini-card p{
+  font-size:.88rem;
+  line-height:1.52;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+
+/* Section 03: SVG Dual-Circle Diagram + 3 Bordered Pillar Cards */
+.fig{
+  overflow-x:auto;
+  margin:18px 0 18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 14px;
+  box-shadow:var(--shadow);
+}
+.c-tech{fill:rgba(15,92,76,.06);stroke:var(--primary);stroke-width:2}
+.c-human{fill:rgba(184,93,25,.06);stroke:var(--amber);stroke-width:2}
+:root[data-theme="dark"] .c-tech{fill:rgba(46,196,158,.08)}
+:root[data-theme="dark"] .c-human{fill:rgba(229,138,69,.08)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .c-tech{fill:rgba(46,196,158,.08)}
+  :root:not([data-theme="light"]) .c-human{fill:rgba(229,138,69,.08)}
+}
+.t-eye{font-family:'JetBrains Mono', monospace;font-size:11.5px;font-weight:700;letter-spacing:1.8px;text-anchor:middle}
+.t-title{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:16.5px;font-weight:700;text-anchor:middle;fill:var(--fg)}
+.t-item{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:13.5px;font-weight:500;text-anchor:middle;fill:var(--fg)}
+.tt{fill:var(--primary)}
+.th{fill:var(--amber)}
+.duo-pill{fill:var(--bg-elevated, var(--surface));stroke:var(--primary);stroke-width:2}
+.duo-t1{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:13.5px;font-weight:700;fill:var(--fg);text-anchor:middle}
+.duo-t2{font-family:'JetBrains Mono', monospace;font-size:11.5px;font-weight:500;fill:var(--muted);text-anchor:middle}
+.arc{fill:none;stroke-width:2.2}
+.arc-t{stroke:var(--primary)}
+.arc-h{stroke:var(--amber)}
+.arc-l{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:12.5px;font-weight:600;text-anchor:middle}
+.ah-t{fill:var(--primary)}
+.ah-h{fill:var(--amber)}
+
+.pillars-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:760px){.pillars-3{grid-template-columns:1fr}}
+
+.pillar-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--primary);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.pillar-card.amber-top{border-top-color:var(--amber)}
+.pillar-num{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:5px;
+}
+.pillar-card.amber-top .pillar-num{color:var(--amber)}
+.pillar-card p{
+  font-size:.9rem;
+  line-height:1.54;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+
+/* Section 04: 4 Bordered Architecture Layer Boxes + Interactive Snowball Explorer */
+.arch-stack{
+  display:grid;
+  gap:12px;
+  margin:18px 0 22px;
+}
+.arch-layer{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--primary);
+  border-radius:var(--radius);
+  padding:16px 20px;
+  box-shadow:var(--shadow);
+}
+.arch-layer.amber-layer{
+  background:var(--surface-alt);
+  border-left-color:var(--amber);
+}
+.arch-layer.soft-primary{
+  background:var(--primary-soft);
+  border-color:var(--primary-border);
+  border-left:4px solid var(--primary);
+}
+.arch-layer-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+}
+.arch-layer-tag{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--primary);
+}
+.arch-layer.amber-layer .arch-layer-tag{color:var(--amber)}
+.arch-layer-title{
+  font-family:var(--font-display);
+  font-size:1.06rem;
+  font-weight:700;
+  color:var(--fg);
+  margin:0 0 6px;
+}
+.arch-layer p{
+  font-size:.91rem;
+  line-height:1.54;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+.domain-chips{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+@media (max-width:760px){.domain-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.domain-chips{grid-template-columns:1fr}}
+.domain-chip{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--pill);
+  padding:10px 12px;
+  font-size:.87rem;
+  font-weight:700;
+  color:var(--fg);
+  text-align:center;
 }
 
 /* Interactive Snowball Explorer */
-.snowball-panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-  margin: 18px 0 6px;
-  box-shadow: var(--shadow);
-}
-
-.sb-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.sb-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
-.sb-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.sb-tab {
-  font: 600 0.82rem/1.25 var(--font-sans);
-  padding: 10px 14px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.sb-tab:hover {
-  border-color: var(--primary);
-  color: var(--fg);
-}
-
-.sb-tab[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-fg);
-}
-
-.sb-graph-wrap {
-  overflow-x: auto;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 10px;
-  margin-bottom: 18px;
-}
-
-.sb-graph-wrap svg {
-  display: block;
-  width: 100%;
-  min-width: 560px;
-  height: auto;
-  margin: 0 auto;
-}
-
-.sb-detail {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-
-.sb-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.sb-status {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.sb-time-pill {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--amber);
-  background: var(--amber-soft);
-  padding: 5px 11px;
-  border-radius: 4px;
-}
-
-.sb-split-labels {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.sb-split-labels .lbl-reused {
-  color: var(--primary);
-}
-
-.sb-split-labels .lbl-new {
-  color: var(--amber);
-}
-
-.sb-bar-track {
-  width: 100%;
-  height: 14px;
-  background: var(--amber-soft);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  margin-bottom: 16px;
-}
-
-.sb-bar-reused {
-  height: 100%;
-  background: var(--primary);
-  width: 20%;
-  transition: width 0.28s ease;
-}
-
-.sb-bar-new {
-  height: 100%;
-  background: var(--amber);
-  width: 80%;
-  transition: width 0.28s ease;
-}
-
-.sb-detail h4 {
-  font-size: 1.14rem;
-  font-weight: 700;
-  margin: 0 0 12px;
-  color: var(--fg);
-}
-
-.sb-cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 740px) {
-  .sb-cols {
-    grid-template-columns: 1fr;
-  }
-}
-
-.sb-col {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 13px 15px;
-}
-
-.sb-col-lbl {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
-  margin-bottom: 5px;
-}
-
-.sb-col p {
-  font-size: 0.89rem;
-  line-height: 1.52;
-  color: var(--fg);
-  margin: 0;
-  max-width: none;
-}
-
-/* SECTION 4: EXTERNAL REFERENCES (NBIM, EASEE, McKINSEY) */
-.bench-stack {
-  display: grid;
-  gap: 16px;
-  margin: 18px 0 6px;
-}
-
-.bench-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  box-shadow: var(--shadow);
-}
-
-.bench-card.global {
-  border-left-color: var(--amber);
-}
-
-.bench-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.bench-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
-.bench-card.global .bench-kicker {
-  color: var(--amber);
-}
-
-.bench-src {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--muted);
-}
-
-.bench-card h3 {
-  font-size: 1.2rem;
-  margin: 0 0 8px;
-  color: var(--fg);
-}
-
-.bench-card > p {
-  font-size: 0.96rem;
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0 0 14px;
-  max-width: none;
-}
-
-.kpi-pills {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-@media (max-width: 720px) {
-  .kpi-pills {
-    grid-template-columns: 1fr;
-  }
-}
-
-.kpi-pill {
-  background: var(--primary-soft);
-  border: 1px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-}
-
-.bench-card.global .kpi-pill {
-  background: var(--amber-soft);
-  border-color: var(--amber);
-}
-
-.kpi-pill strong {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 1.22rem;
-  font-weight: 700;
-  color: var(--primary);
-  line-height: 1.18;
-  margin-bottom: 4px;
-}
-
-.bench-card.global .kpi-pill strong {
-  color: var(--amber);
-}
-
-.kpi-pill span {
-  font-size: 0.84rem;
-  line-height: 1.42;
-  color: var(--fg);
-  display: block;
-}
-
-.bench-bullets {
-  margin: 0;
-  padding-left: 1.25em;
-}
-
-.bench-bullets li {
-  font-size: 0.93rem;
-  line-height: 1.56;
-  color: var(--fg);
-  margin-bottom: 6px;
-}
-
-.bench-bullets li:last-child {
-  margin-bottom: 0;
-}
-
-/* SECTION 5: ANONYMIZED MARITIME PRACTICE CASE */
-.case-banner {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  margin: 14px 0 16px;
-  box-shadow: var(--shadow);
-}
-
-.case-stats-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 680px) {
-  .case-stats-3 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.c-stat b {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  color: var(--primary);
-  margin-bottom: 4px;
-}
-
-.c-stat span {
-  font-size: 0.88rem;
-  line-height: 1.48;
-  color: var(--muted);
-  display: block;
-}
-
-.case-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 14px 0 6px;
-}
-
-@media (max-width: 640px) {
-  .case-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.case-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
-}
-
-.case-box.now {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  border-left: 4px solid var(--primary);
-}
-
-.case-lbl {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.case-box.now .case-lbl {
-  color: var(--primary);
-}
-
-.case-box p {
-  font-size: 0.94rem;
-  line-height: 1.58;
-  margin: 0;
-  color: var(--fg);
-  max-width: none;
-}
-
-/* SECTION 6: DUAL-CIRCLE SVG & 12-WEEK BUILD MODEL */
-.c-tech {
-  fill: var(--primary-soft);
-  stroke: var(--primary);
-  stroke-width: 2;
-}
-
-.c-human {
-  fill: var(--amber-soft);
-  stroke: var(--amber);
-  stroke-width: 2;
-  fill-opacity: 0.88;
-}
-
-.t-title {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-.t-item {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  text-anchor: middle;
-  fill: var(--fg);
-}
-
-.tt {
-  fill: var(--primary);
-}
-
-.th {
-  fill: var(--amber);
-}
-
-.duo-pill {
-  fill: var(--fg);
-}
-
-.duo-t {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--bg);
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-.arc {
-  fill: none;
-  stroke-width: 2.2;
-}
-
-.arc-t {
-  stroke: var(--primary);
-}
-
-.arc-h {
-  stroke: var(--amber);
-}
-
-.arc-l {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.ah-t {
-  fill: var(--primary);
-}
-
-.ah-h {
-  fill: var(--amber);
-}
-
-.roadmap-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0 22px;
-}
-
-@media (max-width: 740px) {
-  .roadmap-3 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.road-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 18px 19px;
-  box-shadow: var(--shadow);
-}
-
-.road-card.phase3 {
-  border-top-color: var(--amber);
-}
-
-.road-wk {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
-  margin-bottom: 5px;
-}
-
-.road-card.phase3 .road-wk {
-  color: var(--amber);
-}
-
-.road-card p {
-  font-size: 0.91rem;
-  line-height: 1.55;
-  color: var(--fg);
-  margin: 0;
-  max-width: none;
-}
-
-.cta-box {
-  background: var(--surface);
-  border: 1px solid var(--primary);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  box-shadow: var(--shadow);
-}
-
-.cta-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 5px;
-}
-
-.cta-box p {
-  font-size: 0.97rem;
-  line-height: 1.58;
-  color: var(--fg);
-  margin: 0 0 14px;
-  max-width: none;
-}
-
-.cta-tracks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 640px) {
-  .cta-tracks {
-    grid-template-columns: 1fr;
-  }
-}
-
-.cta-track {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  font-size: 0.9rem;
-  line-height: 1.52;
-  color: var(--fg);
-}
-
-.cta-track strong {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--primary);
-  margin-bottom: 4px;
-}
-
-.cta-track.partner strong {
-  color: var(--amber);
-}
-
-footer.foot {
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
+.snowball-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+}
+.sb-kicker{
+  font-family:var(--font-mono);
+  font-size:.71rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:6px;
+}
+.sb-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:16px;
+}
+@media (max-width:780px){.sb-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.sb-tabs{grid-template-columns:1fr}}
+
+.sb-tab{
+  font:600 .82rem/1.3 var(--font-body);
+  padding:11px 12px;
+  border-radius:var(--pill);
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+  color:var(--fg);
+  cursor:pointer;
+  text-align:left;
+  transition:all .15s ease;
+}
+.sb-tab:hover{border-color:var(--primary)}
+.sb-tab[aria-pressed="true"]{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:var(--primary-fg);
+}
+
+.sb-detail{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+}
+.sb-top-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.sb-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.sb-status{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:4px 9px;
+  border-radius:4px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  color:var(--primary);
+}
+.sb-time{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:600;
+  padding:4px 9px;
+  border-radius:4px;
+  background:var(--amber-soft);
+  border:1px solid var(--amber-border);
+  color:var(--amber);
+}
+.sb-pct-badge{
+  font-family:var(--font-mono);
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--fg);
+}
+.sb-bar-track{
+  width:100%;
+  height:11px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.sb-bar-fill{
+  height:100%;
+  background:var(--primary);
+  width:20%;
+  transition:width .28s ease;
+}
+.sb-detail h4{
+  font-family:var(--font-display);
+  font-size:1.12rem;
+  font-weight:700;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+.sb-cols{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+@media (max-width:740px){.sb-cols{grid-template-columns:1fr}}
+.sb-col{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:13px 15px;
+}
+.sb-col-lbl{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--primary);
+  margin-bottom:5px;
+}
+.sb-col p{
+  font-size:.89rem;
+  line-height:1.52;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+
+/* Section 05: External Benchmarks (4 Bordered Cards in 2x2 Grid) */
+.bench-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:18px 0 8px;
+}
+@media (max-width:740px){.bench-grid{grid-template-columns:1fr}}
+
+.bench-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--primary);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+}
+.bench-card.amber-bench{border-top-color:var(--amber)}
+.bench-tag{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:4px;
+}
+.bench-card.amber-bench .bench-tag{color:var(--amber)}
+.bench-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:12px 0 14px;
+}
+.bm-item{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--pill);
+  padding:9px 10px;
+}
+.bm-val{
+  font-family:var(--font-mono);
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--primary);
+  line-height:1.15;
+  margin-bottom:3px;
+}
+.bench-card.amber-bench .bm-val{color:var(--amber)}
+.bm-lbl{
+  font-size:.76rem;
+  line-height:1.32;
+  color:var(--fg);
+}
+.bench-card p{
+  font-size:.91rem;
+  line-height:1.56;
+  margin:0;
+  color:var(--fg);
+  max-width:none;
+}
+
+/* Section 06: Practice Case Study Panel */
+.case-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--amber);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.case-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:0 0 16px;
+}
+@media (max-width:680px){.case-grid{grid-template-columns:1fr}}
+.case-box{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 18px;
+}
+.case-box.now{
+  background:var(--primary-soft);
+  border-color:var(--primary-border);
+}
+.case-lbl{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.case-box.now .case-lbl{color:var(--primary)}
+.case-box p{
+  font-size:.92rem;
+  line-height:1.56;
+  margin:0;
+  color:var(--fg);
+  max-width:none;
+}
+
+.case-kpi-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+@media (max-width:720px){.case-kpi-3{grid-template-columns:1fr}}
+.cs-item{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-top:3px solid var(--amber);
+  border-radius:var(--radius);
+  padding:15px 17px;
+}
+.cs-k{
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--amber);
+  margin-bottom:5px;
+}
+.cs-item p{
+  font-size:.89rem;
+  line-height:1.52;
+  margin:0;
+  color:var(--fg);
+  max-width:none;
+}
+
+/* Section 07: 3 Bordered Step Cards */
+.steps-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0 8px;
+}
+@media (max-width:760px){.steps-3{grid-template-columns:1fr}}
+.step-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--primary);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.step-badge{
+  font-family:var(--font-mono);
+  font-size:.71rem;
+  font-weight:700;
+  color:var(--primary-fg);
+  background:var(--primary);
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:4px;
+  margin-bottom:9px;
+}
+.step-card p{
+  font-size:.91rem;
+  line-height:1.56;
+  color:var(--fg);
+  margin:0;
+  max-width:none;
+}
+
+/* Footer Box */
+footer.foot{
+  margin-top:46px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  font-size:.84rem;
+  line-height:1.6;
+  color:var(--muted);
+  box-shadow:var(--shadow);
+}
+footer.foot strong{color:var(--fg)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- STICKY TOPBAR -->
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
   <header class="topbar" role="region" aria-label="Navigasjon, fargetema og språkvelger">
-    <div class="brand">
+    <a href="#" class="brand">
       <div class="brand-mark">DW</div>
       <div class="brand-text">
         <span class="brand-name">DATA WHIP</span>
         <span class="brand-sub">
-          <span class="lang-no">Skreddersydd AI-operativsystem</span>
-          <span class="lang-en">Tailored AI Operating System</span>
+          <span class="lang-no">AI-operativsystem for bedrifter</span>
+          <span class="lang-en">AI Operating System for Businesses</span>
         </span>
       </div>
-    </div>
+    </a>
 
     <div class="top-controls">
       <nav class="jump-links" aria-label="Hopp til seksjon">
-        <a href="#hvorfor-na">
-          <span class="lang-no">1. Hvorfor nå</span>
-          <span class="lang-en">1. Why Now</span>
+        <a href="#problemet">
+          <span class="lang-no">Problemet</span>
+          <span class="lang-en">The Problem</span>
         </a>
-        <a href="#ikke-hyllevare">
-          <span class="lang-no">2. Ikke hyllevare</span>
-          <span class="lang-en">2. Bespoke Build</span>
+        <a href="#duoen">
+          <span class="lang-no">Duoen</span>
+          <span class="lang-en">The Duo</span>
         </a>
-        <a href="#operativmodell">
-          <span class="lang-no">3. Operativmodell</span>
-          <span class="lang-en">3. Operating Model</span>
+        <a href="#samspill">
+          <span class="lang-no">Samspill</span>
+          <span class="lang-en">Feedback Loop</span>
+        </a>
+        <a href="#modellen">
+          <span class="lang-no">Operativmodell</span>
+          <span class="lang-en">Operating Model</span>
         </a>
         <a href="#referanser">
-          <span class="lang-no">4. Referanser</span>
-          <span class="lang-en">4. Benchmarks</span>
+          <span class="lang-no">Referanser</span>
+          <span class="lang-en">Benchmarks</span>
         </a>
-        <a href="#caset">
-          <span class="lang-no">5. Praksis-case</span>
-          <span class="lang-en">5. Field Case</span>
+        <a href="#praksis">
+          <span class="lang-no">Praksis-case</span>
+          <span class="lang-en">Practice Case</span>
         </a>
         <a href="#oppstart">
-          <span class="lang-no">6. Samspill &amp; oppstart</span>
-          <span class="lang-en">6. Synergy &amp; Kickoff</span>
+          <span class="lang-no">Oppstart</span>
+          <span class="lang-en">Get Started</span>
         </a>
       </nav>
 
@@ -1287,832 +1044,806 @@ footer.foot {
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- 2. HERO SECTION -->
   <div class="hero">
-    <div class="hero-kicker">
-      <span class="lang-no">SKREDDERSYDD AI-OPERATIVSYSTEM · BYGGET FOR BEDRIFTEN</span>
-      <span class="lang-en">TAILORED AI OPERATING SYSTEM · BUILT FOR YOUR BUSINESS</span>
+    <div class="eyebrow">
+      <span class="lang-no">AI-OPERATIVSYSTEM FOR BEDRIFTER</span>
+      <span class="lang-en">AI OPERATING SYSTEM FOR BUSINESSES</span>
     </div>
-
     <h1>
-      <span class="lang-no">AI-operativsystem for bedrifter.</span>
-      <span class="lang-en">An AI operating system for businesses.</span>
+      <span class="lang-no">AI-operativsystem for bedrifter</span>
+      <span class="lang-en">An AI operating system for businesses</span>
     </h1>
-
-    <p class="lead">
-      <span class="lang-no">Vi selger ikke et ferdig standardsystem. Vi bygger bedriftens eget operativsystem og skreddersydde styringsverktøy effektivt og med høy kvalitet — basert på solid kompetanse med å bygge både teknologiske produkter og selskaper, med AI som superkraft.</span>
-      <span class="lang-en">We do not sell a pre-built off-the-shelf system. We build your company's own operating system and tailored management tools rapidly and to high quality — backed by solid experience building both technological products and companies, with AI as a force multiplier.</span>
+    <p class="subtitle">
+      <span class="lang-no">Gir skreddersydde verktøy som øker lønnsomheten og reduserer risikoen i komplekse prosjekter og daglig drift.</span>
+      <span class="lang-en">Delivers tailored operational tools that increase profitability and reduce risk across complex projects and daily operations.</span>
     </p>
 
-    <div class="hero-metrics">
-      <div class="h-card">
-        <div class="h-val">~90 %</div>
-        <div class="h-desc">
-          <span class="lang-no">Raskere og rimeligere grunnmur enn tradisjonelle prosjekter</span>
-          <span class="lang-en">Faster &amp; lower-cost data foundation than traditional builds</span>
-        </div>
+    <div class="hero-callout">
+      <div class="hero-callout-kicker">
+        <span class="lang-no">Bygget for bedriften — 100 % eierskap hos kunden</span>
+        <span class="lang-en">Built for the business — 100% client ownership</span>
+      </div>
+      <p>
+        <span class="lang-no">Vi selger ikke et ferdig standardsystem. Vi bygger bedriftens eget AI-operativsystem og skreddersydde styringsverktøy raskt og med høy kvalitet ved å kombinere strategisk forretningsforståelse og dataingeniørkunnskap med AI som superkraft — slik at virksomheten beholder 100 % eierskap til egen datamodell, kontekst og verktøy.</span>
+        <span class="lang-en">We do not sell off-the-shelf software. We build the company's own AI operating system and tailored control tools rapidly and with high quality by combining strategic business understanding and data engineering with AI as a superpower—giving the business 100% ownership of its data model, context, and tools.</span>
+      </p>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card amber-top">
+        <div class="proof-title">~50 %</div>
+        <p>
+          <span class="lang-no">Lavere byggekostnad enn tradisjonelle IT- og konsulentløp — med 100 % eierskap hos bedriften.</span>
+          <span class="lang-en">Lower build cost than traditional IT and consultancy builds — with 100% client ownership.</span>
+        </p>
       </div>
 
-      <div class="h-card">
-        <div class="h-val">
+      <div class="proof-card">
+        <div class="proof-title">
           <span class="lang-no">~12 uker</span>
           <span class="lang-en">~12 weeks</span>
         </div>
-        <div class="h-desc">
-          <span class="lang-no">Fra oppstart til første operative styringsverktøy i drift</span>
-          <span class="lang-en">From kickoff to first live operational control tool</span>
-        </div>
+        <p>
+          <span class="lang-no">Fra oppstart til produksjon — første operative styringsverktøy i daglig drift hos fagteamet.</span>
+          <span class="lang-en">From kickoff to production — first operational control tool live in daily use with domain teams.</span>
+        </p>
       </div>
 
-      <div class="h-card amber">
-        <div class="h-val">100 %</div>
-        <div class="h-desc">
-          <span class="lang-no">Eierskap hos bedriften — ingen lisensinnlåsing eller hyllevare-tvang</span>
-          <span class="lang-en">Ownership retained by your business — zero vendor lock-in</span>
-        </div>
+      <div class="proof-card">
+        <div class="proof-title">20 → 90 %</div>
+        <p>
+          <span class="lang-no">Gjenbruk via snøballeffekt når kjernebegreper og datagrunnmur skaleres til nye forretningsområder.</span>
+          <span class="lang-en">Reuse via snowball effect as core entities and the data foundation scale across new business domains.</span>
+        </p>
       </div>
     </div>
   </div>
 
   <main>
-    <!-- SECTION 1 — HVORFOR NÅ: KOSTNADEN VED FRAGMENTERING -->
-    <section id="hvorfor-na">
+    <!-- 3. SECTION 01 // PROBLEMET -->
+    <section id="problemet">
       <div class="sec-tag">
-        <span class="lang-no">01 // HVORFOR NÅ</span>
-        <span class="lang-en">01 // WHY NOW</span>
+        <span class="lang-no">01 // PROBLEMET</span>
+        <span class="lang-en">01 // THE PROBLEM</span>
       </div>
       <h2>
-        <span class="lang-no">Hvorfor AI-investeringer og komplekse prosjekter lekker verdi</span>
-        <span class="lang-en">Why AI investments and complex projects leak value</span>
+        <span class="lang-no">Hvorfor AI-investeringer og komplekse prosjekter taper verdi</span>
+        <span class="lang-en">Why AI investments and complex projects lose value</span>
       </h2>
       <p class="strong-lead">
-        <span class="lang-no">Når kritisk informasjon ligger spredt på tvers av ERP, CRM, regneark og e-post, får verken ledelsen eller frittstående AI-piloter et pålitelig bilde av virkeligheten. Resultatet er dyre AI-verktøy uten bunnlinjeeffekt og prosjekter som sprekker på tid og margin.</span>
-        <span class="lang-en">When critical information stays scattered across ERP, CRM, spreadsheets, and email, neither leadership nor standalone AI pilots see a reliable picture of operations. The result is costly AI tools without bottom-line return and projects that overrun on time and margin.</span>
+        <span class="lang-no">Utfordringen i moderne virksomheter er sjelden mangel på AI-modeller eller fagsystemer, men at data og beslutninger sitter fast i fragmenterte siloer.</span>
+        <span class="lang-en">The challenge in modern businesses is rarely a lack of AI models or domain software, but that data and decisions remain trapped in fragmented silos.</span>
       </p>
 
-      <div class="loss-grid">
-        <div class="loss-card">
-          <div class="loss-cat">
-            <span class="lang-no">AI-INVESTERINGER // BUNNLINJEEFFEKT</span>
-            <span class="lang-en">AI INVESTMENTS // BOTTOM-LINE IMPACT</span>
-          </div>
-          <div class="loss-num">6 %</div>
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-num">94 %</div>
           <p>
-            <span class="lang-no"><strong>Oppnår målbar EBIT-effekt av AI:</strong> 94 % skalerer AI-agenter uten å oppnå minst 5 % effekt på bunnlinjen, fordi agentene kobles på ustrukturerte kilder uten felles forretningskontekst.</span>
-            <span class="lang-en"><strong>Achieve measurable EBIT impact from AI:</strong> 94% scale AI agents without capturing at least 5% bottom-line impact, because agents are plugged into unstructured sources without shared business context.</span>
+            <span class="lang-no">Kun 6 % gir EBIT-effekt — 94 % av AI-investeringene strander som isolerte piloter uten kobling til drift og tall.</span>
+            <span class="lang-en">Only 6% deliver EBIT impact — 94% of AI investments stall as isolated pilots disconnected from operations and financials.</span>
           </p>
-          <div class="loss-src">McKinsey &amp; Company, State of AI (2026)</div>
         </div>
 
-        <div class="loss-card">
-          <div class="loss-cat">
-            <span class="lang-no">AI-KOSTNADER // MANGLENDE KONTEKST</span>
-            <span class="lang-en">AI SPEND // MISSING CONTEXT</span>
-          </div>
-          <div class="loss-num">3x</div>
+        <div class="kpi-card">
+          <div class="kpi-num">3x</div>
           <p>
-            <span class="lang-no"><strong>Økte AI-kostnader uten styrt kontekst:</strong> Selv om token-prisen har falt over 95 %, driver ustrukturert data opp både kostnad og feilrate når hver enkeltløsning bygges for seg.</span>
-            <span class="lang-en"><strong>Higher AI spend without governed context:</strong> Even though unit token prices have dropped &gt;95%, unstructured data drives up both cost and error rates when each point solution is built in isolation.</span>
+            <span class="lang-no">Økte AI- og programvarekostnader uten styring mens forretningskritisk data fortsatt sitter fast i siloer.</span>
+            <span class="lang-en">Increased AI and software spend without governance while business-critical data remains stuck in silos.</span>
           </p>
-          <div class="loss-src">McKinsey &amp; Company (2026)</div>
         </div>
 
-        <div class="loss-card proj">
-          <div class="loss-cat">
-            <span class="lang-no">PROSJEKTKAPITAL // INFORMASJONSFLYT</span>
-            <span class="lang-en">PROJECT CAPITAL // INFORMATION FLOW</span>
-          </div>
-          <div class="loss-num">~10 %</div>
+        <div class="kpi-card">
+          <div class="kpi-num">~10 %</div>
           <p>
-            <span class="lang-no"><strong>Investert prosjektkapital tapt:</strong> Svak gjennomføring og uklar informasjonsflyt mellom fag og underleverandører spiser opp rundt 10 % av kapitalen i komplekse prosjekter.</span>
-            <span class="lang-en"><strong>Invested project capital lost:</strong> Weak execution and unclear information flow across disciplines and subcontractors erode roughly 10% of capital in complex projects.</span>
+            <span class="lang-no">Investert prosjektkapital tapt på grunn av svak gjennomføring og manuell informasjonsflyt (PMI).</span>
+            <span class="lang-en">Invested project capital lost due to weak execution and manual information flow (PMI).</span>
           </p>
-          <div class="loss-src">Project Management Institute (PMI)</div>
         </div>
 
-        <div class="loss-card proj">
-          <div class="loss-cat">
-            <span class="lang-no">PROSJEKTBUDSJETTER // MANUELL RAPPORTERING</span>
-            <span class="lang-en">PROJECT BUDGETS // MANUAL REPORTING</span>
-          </div>
-          <div class="loss-num">20–80 %</div>
+        <div class="kpi-card">
+          <div class="kpi-num">20–80 %</div>
           <p>
-            <span class="lang-no"><strong>Typiske overskridelser på kost og tid:</strong> I komplekse prosjekter med mange parter oppdages avvik mellom estimater, innkjøp og leveranser for sent når oversikten lever i regneark og e-post.</span>
-            <span class="lang-en"><strong>Typical cost and schedule overruns:</strong> In complex multi-party projects, gaps between estimates, procurement, and deliveries surface too late when operational reality lives in spreadsheets and email silos.</span>
+            <span class="lang-no">Typiske budsjettoverskridelser når avvik mellom kontrakter, innkjøp og regnskap oppdages for sent.</span>
+            <span class="lang-en">Typical budget overruns when discrepancies between contracts, procurement, and accounting are discovered too late.</span>
           </p>
-          <div class="loss-src">McKinsey &amp; Company / Bent Flyvbjerg (Oxford)</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2 — IKKE HYLLEVARE: BYGGET FOR BEDRIFTEN -->
-    <section id="ikke-hyllevare">
+    <!-- 4. SECTION 02 // DUOEN SOM BÆRER FORRETNINGSMODELLEN -->
+    <section id="duoen">
       <div class="sec-tag">
-        <span class="lang-no">02 // BYGGET FOR BEDRIFTEN — IKKE ET FERDIG SYSTEM</span>
-        <span class="lang-en">02 // BUILT FOR YOUR BUSINESS — NOT AN OFF-THE-SHELF SYSTEM</span>
+        <span class="lang-no">02 // DUOEN SOM BÆRER FORRETNINGSMODELLEN</span>
+        <span class="lang-en">02 // THE DUO CARRYING THE BUSINESS MODEL</span>
       </div>
       <h2>
-        <span class="lang-no">Hvorfor skreddersydd bygging slår ferdige standardsystemer</span>
-        <span class="lang-en">Why bespoke engineering beats off-the-shelf software</span>
+        <span class="lang-no">Operatører med bakgrunn fra AI-produktselskaper og exits i tresifret millionklasse</span>
+        <span class="lang-en">Operators from AI product companies and 100M+ NOK exits</span>
       </h2>
       <p class="strong-lead">
-        <span class="lang-no">Ferdige standardsystemer tvinger bedriften til å tilpasse måten den jobber på til generiske maler — og låser forretningsdataene inn hos en programvareleverandør. Med AI som superkraft kombinert med tung erfaring fra produkt- og selskapsbygging kan vi i dag bygge bedriftens eget operativsystem raskere, rimeligere og langt mer treffsikkert.</span>
-        <span class="lang-en">Pre-built off-the-shelf systems force your company to bend its workflows into generic templates — and lock your business logic inside a vendor platform. With AI as a force multiplier paired with deep product and company-building experience, we build your business's own operating system faster, at lower cost, and tailored to how you actually win.</span>
+        <span class="lang-no">Forretningsmodellen hviler på samspillet mellom en kommersiell strateg og en produksjonssterk dataingeniør som begge har vært nøkkelpersoner i å bygge og selge AI-drevne teknologiselskaper.</span>
+        <span class="lang-en">The business model rests on pairing a commercial strategist and a production-grade data engineer who have both served as key operators building and exiting AI-driven technology companies.</span>
       </p>
 
+      <div class="duo-roles">
+        <div class="role-card">
+          <div class="role-tag">
+            <span class="lang-no">Kommersiell &amp; organisatorisk arkitekt</span>
+            <span class="lang-en">Commercial &amp; Organizational Architect</span>
+          </div>
+          <h3>
+            <span class="lang-no">Forretningsstrategen</span>
+            <span class="lang-en">Business Strategist</span>
+          </h3>
+          <ul>
+            <li>
+              <span class="lang-no">Nøkkeloperatør fra AI-drevne produktselskaper med exits verdsatt til tresifret antall millioner kroner.</span>
+              <span class="lang-en">Key operator background from AI-driven product companies with 100M+ NOK exits.</span>
+            </li>
+            <li>
+              <span class="lang-no">Kartlegger den faktiske arbeidsflyten, avdekker hvor marginer og kontroll glipper, og kobler løsningen til ledelse og styre.</span>
+              <span class="lang-en">Maps real workflows, pinpoints where margins and control slip, and aligns tools with leadership and the board.</span>
+            </li>
+            <li>
+              <span class="lang-no">Får områdeansvarlige med på laget og sikrer daglig adopsjon gjennom stillferdig trening i bruk.</span>
+              <span class="lang-en">Aligns domain leads and ensures daily adoption through hands-on operational coaching.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="role-card tech-role">
+          <div class="role-tag">
+            <span class="lang-no">Teknisk &amp; AI-arkitekt</span>
+            <span class="lang-en">Technical &amp; AI Architect</span>
+          </div>
+          <h3>
+            <span class="lang-no">Data- og teknologiingeniøren</span>
+            <span class="lang-en">Data &amp; AI Engineer</span>
+          </h3>
+          <ul>
+            <li>
+              <span class="lang-no">Nøkkelbygger fra AI- og dataproduktselskaper med exits verdsatt til tresifret antall millioner kroner.</span>
+              <span class="lang-en">Key builder background from AI/data product companies with 100M+ NOK exits.</span>
+            </li>
+            <li>
+              <span class="lang-no">Samler ERP, filer, e-post og fagsystemer inn i en bedriftseid datagrunnmur med høy hastighet ved bruk av AI.</span>
+              <span class="lang-en">Unifies ERP, files, email, and domain systems into a company-owned foundation at high speed using AI.</span>
+            </li>
+            <li>
+              <span class="lang-no">Bygger skreddersydde styringsverktøy, relasjonsdatabaser og produksjonsklare AI-agenter uten leverandørlås.</span>
+              <span class="lang-en">Builds tailored control tools, relational databases, and production-ready AI agents without vendor lock-in.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="validation-panel">
+        <div class="val-header">
+          <div class="val-kicker">
+            <span class="lang-no">EKSTERN VALIDERING AV DUOMODELLEN</span>
+            <span class="lang-en">EXTERNAL VALIDATION OF THE EMBEDDED DUO MODEL</span>
+          </div>
+          <h3>
+            <span class="lang-no">Hvorfor integrerte par av strateg og ingeniør lykkes der tradisjonelle leveranser stopper opp</span>
+            <span class="lang-en">Why embedded strategist-engineer pairs succeed where traditional deliveries stall</span>
+          </h3>
+        </div>
+
+        <div class="val-grid-4">
+          <div class="val-mini-card">
+            <div class="val-mini-head">Palantir («Delta + Echo»)</div>
+            <p>
+              <span class="lang-no">Opphavet til arbeidsformen: En <em>Deployment Strategist</em> (Echo) og en <em>Forward Deployed Engineer</em> (Delta) jobber direkte i kundens arbeidsflyt for å koble data og beslutninger.</span>
+              <span class="lang-en">Origin of the model: A <em>Deployment Strategist</em> (Echo) and a <em>Forward Deployed Engineer</em> (Delta) work directly inside customer workflows to connect data and decisions.</span>
+            </p>
+          </div>
+
+          <div class="val-mini-card amber-left">
+            <div class="val-mini-head">Cognizant («Two-in-a-Box»)</div>
+            <p>
+              <span class="lang-no">Industriell og kommersiell referanse for fast paring av forretningsansvarlig og teknisk leveranseleder tett på kunden — en metode bak selskapets globale skalering.</span>
+              <span class="lang-en">Industrial and commercial benchmark pairing a business lead and technical delivery lead side-by-side at the customer—powering its global scale.</span>
+            </p>
+          </div>
+
+          <div class="val-mini-card">
+            <div class="val-mini-head">Cognite (Norge)</div>
+            <p>
+              <span class="lang-no">Norsk industripioner som plasserer egne <em>Forward Deployed AI Engineers</em> tett på operative fagteam innen energi og industri for å levere produksjonsverdi raskt.</span>
+              <span class="lang-en">Norwegian industrial pioneer embedding <em>Forward Deployed AI Engineers</em> directly with operational domain teams across energy and industry for rapid production value.</span>
+            </p>
+          </div>
+
+          <div class="val-mini-card amber-left">
+            <div class="val-mini-head">OpenAI &amp; Morgan Stanley</div>
+            <p>
+              <span class="lang-no">Strateger og ingeniører jobbet tett med interne fagledere over få uker med påfølgende trening i bruk — som ga <strong>98 % brukeradopsjon</strong> i daglig drift.</span>
+              <span class="lang-en">Strategists and engineers worked closely with internal domain leads over weeks followed by hands-on coaching—achieving <strong>98% user adoption</strong> in daily operations.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 03 // SAMSPILLSMODELLEN -->
+    <section id="samspill">
+      <div class="sec-tag">
+        <span class="lang-no">03 // SAMSPILLSMODELLEN</span>
+        <span class="lang-en">03 // THE FEEDBACK LOOP</span>
+      </div>
+      <h2>
+        <span class="lang-no">Samspillet mellom teknisk grunnmur og menneskelig forankring</span>
+        <span class="lang-en">The synergy between technical foundation and human alignment</span>
+      </h2>
+      <p>
+        <span class="lang-no">Når teknisk bygging og organisatorisk trening løper i samme takt, oppstår en selvforsterkende sirkel der bedre styringsverktøy gir høyere bruk, sterkere eierskap og snøballeffekt til neste forretningsområde.</span>
+        <span class="lang-en">When technical engineering and organizational coaching run in lockstep, a self-reinforcing loop emerges where better control tools drive higher adoption, stronger ownership, and a snowball effect to the next domain.</span>
+      </p>
+
+      <!-- Dual-Circle SVG Diagram (Locked viewBox 1160x568 with generous internal padding) -->
+      <div class="fig">
+        <svg viewBox="0 0 1160 568" preserveAspectRatio="xMidYMid meet" style="width: 100%; max-width: 1160px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Samspillsmodell mellom teknisk grunnmur og menneskelig forankring">
+          <defs>
+            <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-t"/></marker>
+            <marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-h"/></marker>
+          </defs>
+
+          <!-- Top Feedback Loop -->
+          <text id="duo-arc-top" x="580" y="18" class="arc-l tt">Bedre styringsverktøy →</text>
+          <path d="M 400 35 Q 580 23 760 35" class="arc arc-t" marker-end="url(#mt)"/>
+
+          <!-- Left Circle (cx=390, cy=285, r=245) & Right Circle (cx=770, cy=285, r=245) -->
+          <circle cx="390" cy="285" r="245" class="c-tech"/>
+          <circle cx="770" cy="285" r="245" class="c-human"/>
+
+          <!-- Left Column Headings & Bullets -->
+          <text id="duo-tech-eye" x="335" y="150" class="t-eye tt">01 // TEKNISK BYGGING</text>
+          <text id="duo-tech-t" x="335" y="180" class="t-title">Teknisk grunnmur &amp; AI-bygging</text>
+          <text id="duo-tech-1" x="325" y="224" class="t-item">• Samler ERP, filer og e-post</text>
+          <text id="duo-tech-2" x="325" y="258" class="t-item">• Én felles semantisk datamodell</text>
+          <text id="duo-tech-3" x="325" y="292" class="t-item">• Skreddersydde domeneverktøy</text>
+          <text id="duo-tech-4" x="325" y="326" class="t-item">• AI-agenter som fanger avvik</text>
+
+          <!-- Right Column Headings & Bullets -->
+          <text id="duo-hum-eye" x="825" y="150" class="t-eye th">02 // MENNESKELIG FORANKRING</text>
+          <text id="duo-hum-t" x="825" y="180" class="t-title">Menneskelig forankring &amp; trening</text>
+          <text id="duo-hum-1" x="835" y="224" class="t-item">• Bygger rundt reell arbeidsflyt</text>
+          <text id="duo-hum-2" x="835" y="258" class="t-item">• Tett oppfølging av fagledere</text>
+          <text id="duo-hum-3" x="835" y="292" class="t-item">• Teamet retter avvikene selv</text>
+          <text id="duo-hum-4" x="835" y="326" class="t-item">• Varig eierskap uten konsulenter</text>
+
+          <!-- Center Overlap Pill -->
+          <rect x="500" y="254" width="160" height="62" rx="12" class="duo-pill"/>
+          <text id="duo-center-1" x="580" y="279" class="duo-t1">Duoen + Fagteamet</text>
+          <text id="duo-center-2" x="580" y="301" class="duo-t2">Felles språk &amp; eierskap</text>
+
+          <!-- Bottom Feedback Loop -->
+          <path d="M 760 535 Q 580 547 400 535" class="arc arc-h" marker-end="url(#mh)"/>
+          <text id="duo-arc-bot" x="580" y="559" class="arc-l th">← Bruk, eierskap og snøballeffekt</text>
+        </svg>
+      </div>
+
+      <!-- 3 Bordered Pillar Cards -->
       <div class="pillars-3">
         <div class="pillar-card">
           <div class="pillar-num">
-            <span class="lang-no">01 // BYGGET RUNDT DERES ARBEIDSFLYT</span>
-            <span class="lang-en">01 // BUILT AROUND YOUR WORKFLOWS</span>
+            <span class="lang-no">PILAR 01 // SENTRAL KJERNE</span>
+            <span class="lang-en">PILLAR 01 // CENTRAL CORE</span>
           </div>
           <h3>
-            <span class="lang-no">Ingen tilpasning til generiske maler</span>
-            <span class="lang-en">No bending into generic templates</span>
+            <span class="lang-no">Sentralt styringssystem</span>
+            <span class="lang-en">Central operating system</span>
           </h3>
           <p>
-            <span class="lang-no">Vi bygger verktøyene direkte rundt bedriftens egne beslutningspunkter, begreper og nøkkelpersoner, slik at løsningen føles naturlig fra første dag i bruk.</span>
-            <span class="lang-en">We engineer tools directly around your company's real decision points, terminology, and key people so adoption feels natural from day one.</span>
-          </p>
-        </div>
-
-        <div class="pillar-card amber">
-          <div class="pillar-num">
-            <span class="lang-no">02 // PRODUKT- OG SELSKAPSBYGGERE</span>
-            <span class="lang-en">02 // PRODUCT &amp; COMPANY BUILDERS</span>
-          </div>
-          <h3>
-            <span class="lang-no">Ikke tradisjonelle konsulenter eller IT-hus</span>
-            <span class="lang-en">Not slide-deck consultants or isolated IT shops</span>
-          </h3>
-          <p>
-            <span class="lang-no">Vi har selv bygget både skalerbare teknologiske produkter og selskaper. Det gjør at vi kobler kommersiell prioritering, ingeniørkvalitet og daglig brukeradopsjon i ett og samme løp.</span>
-            <span class="lang-en">We have personally built both scalable tech products and companies. That enables us to unite commercial prioritization, engineering rigor, and frontline adoption in one seamless sprint.</span>
+            <span class="lang-no">En bedriftseid grunnmur som samler nøkkeltall, kontrakter, leverandører, kunder og prosesser i én felles datamodell.</span>
+            <span class="lang-en">A company-owned foundation unifying KPIs, contracts, suppliers, customers, and processes into one shared data model.</span>
           </p>
         </div>
 
         <div class="pillar-card">
           <div class="pillar-num">
-            <span class="lang-no">03 // 100 % EIERSKAP HOS BEDRIFTEN</span>
-            <span class="lang-en">03 // 100% BUSINESS OWNERSHIP</span>
+            <span class="lang-no">PILAR 02 // DOMENEVERKTØY</span>
+            <span class="lang-en">PILLAR 02 // DOMAIN TOOLS</span>
           </div>
           <h3>
-            <span class="lang-no">Ingen lisensinnlåsing eller svart boks</span>
-            <span class="lang-en">Zero vendor lock-in or black-box dependency</span>
+            <span class="lang-no">Styringsverktøy per virksomhetsområde</span>
+            <span class="lang-en">Control tools per business domain</span>
           </h3>
           <p>
-            <span class="lang-no">Bedriften eier hele datamodellen, koden, forretningslogikken og AI-agentene selv. Prinsippet er enkelt: <strong>Ei konteksten; lei eller bytt ut teknologien.</strong></span>
-            <span class="lang-en">Your business owns the entire data model, codebase, business logic, and AI agents outright. The rule is simple: <strong>Own the context; rent or replace the technology.</strong></span>
+            <span class="lang-no">Skreddersydde arbeidsflater og AI-agenter bygget direkte for hvert forretningsområde på toppen av den samme grunnmuren.</span>
+            <span class="lang-en">Tailored workspaces and AI agents built directly for each business area on top of that single shared foundation.</span>
           </p>
         </div>
-      </div>
 
-      <div class="cmp-wrap">
-        <table class="cmp-table" aria-label="Sammenligning: Ferdig standardsystem mot Data Whip">
-          <thead>
-            <tr>
-              <th>
-                <span class="lang-no">Dimensjon</span>
-                <span class="lang-en">Dimension</span>
-              </th>
-              <th>
-                <span class="lang-no">Ferdig standardsystem (SaaS / hyllevare)</span>
-                <span class="lang-en">Pre-Built Off-the-Shelf System (SaaS)</span>
-              </th>
-              <th class="dw-col">
-                <span class="lang-no">Data Whip: Bygget for bedriften</span>
-                <span class="lang-en">Data Whip: Built for Your Business</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="dim-col">
-                <span class="lang-no">Tilpasning til drift</span>
-                <span class="lang-en">Workflow fit</span>
-              </td>
-              <td class="old-col">
-                <span class="lang-no">Teamet må endre arbeidsmåte for å passe inn i leverandørens standardmaler, eller betale dyrt for spesialløsninger.</span>
-                <span class="lang-en">Teams must reshape how they work to fit generic vendor templates, or pay heavily for rigid customizations.</span>
-              </td>
-              <td class="dw-col">
-                <span class="lang-no">Skreddersydd rundt bedriftens egne prosesser, eksisterende kilder og nøkkelbeslutninger fra dag én.</span>
-                <span class="lang-en">Tailored directly around your company's actual processes, existing sources, and key decisions from day one.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="dim-col">
-                <span class="lang-no">Hvem som leverer</span>
-                <span class="lang-en">Who builds it</span>
-              </td>
-              <td class="old-col">
-                <span class="lang-no">Programvareselgere eller tradisjonelle IT-leverandører uten operativ erfaring fra selskapsdrift.</span>
-                <span class="lang-en">Software sales teams or isolated IT vendors without hands-on experience running and scaling businesses.</span>
-              </td>
-              <td class="dw-col">
-                <span class="lang-no">Praktikere med dokumentert erfaring fra å bygge både teknologiske produkter og selskaper — med AI som superkraft.</span>
-                <span class="lang-en">Practitioners with a proven track record building both technological products and companies — using AI as a force multiplier.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="dim-col">
-                <span class="lang-no">Eierskap &amp; kontroll</span>
-                <span class="lang-en">Ownership &amp; control</span>
-              </td>
-              <td class="old-col">
-                <span class="lang-no">Løpende per-bruker-lisenser, innlåst datastruktur og begrenset fleksibilitet når behovene endrer seg.</span>
-                <span class="lang-en">Recurring per-seat license fees, locked-in data structures, and rigid constraints as your business evolves.</span>
-              </td>
-              <td class="dw-col">
-                <span class="lang-no">100 % eierskap hos bedriften til datagrunnmur, kode, forretningsregler og agenter — fritt for lisensinnlåsing.</span>
-                <span class="lang-en">100% ownership retained by your business across data foundation, code, business rules, and agents — zero lock-in.</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="pillar-card amber-top">
+          <div class="pillar-num">
+            <span class="lang-no">PILAR 03 // ADOPSJON &amp; DRIFT</span>
+            <span class="lang-en">PILLAR 03 // ADOPTION &amp; OWNERSHIP</span>
+          </div>
+          <h3>
+            <span class="lang-no">Stillferdig trening og oppfølging</span>
+            <span class="lang-en">Quiet coaching and follow-up</span>
+          </h3>
+          <p>
+            <span class="lang-no">Tett oppfølging av områdeansvarlige til de styrer verktøyene, leser tallene og korrigerer avvik selv i hverdagen.</span>
+            <span class="lang-en">Close coaching of domain leads until they run the tools, review the numbers, and resolve anomalies independently every day.</span>
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 3 — GENERISK OPERATIVMODELL & SNØBALLEFFEKT -->
-    <section id="operativmodell">
+    <!-- 6. SECTION 04 // GENERISK OPERATIVMODELL & INTERAKTIV SNØBALLEFFEKT -->
+    <section id="modellen">
       <div class="sec-tag">
-        <span class="lang-no">03 // OPERATIVMODELL &amp; SNØBALLEFFEKT</span>
-        <span class="lang-en">03 // OPERATING MODEL &amp; SNOWBALL EFFECT</span>
+        <span class="lang-no">04 // GENERISK OPERATIVMODELL &amp; SNØBALLEFFEKT</span>
+        <span class="lang-en">04 // GENERIC OPERATING MODEL &amp; SNOWBALL EFFECT</span>
       </div>
       <h2>
-        <span class="lang-no">Ett sentralt styringssystem — skreddersydde verktøy for hvert område</span>
-        <span class="lang-en">One central operating system — tailored tools for every domain</span>
+        <span class="lang-no">Én felles datagrunnmur som skalerer på tvers av hele bedriften</span>
+        <span class="lang-en">One shared data foundation scaling across the entire business</span>
       </h2>
       <p class="strong-lead">
-        <span class="lang-no">Vi lar kildesystemene bli liggende der de er, samler definisjoner og forretningsregler i én bedriftseid kjerne, og bygger operative styringsverktøy rundt de daglige beslutningene i hvert forretningsområde.</span>
-        <span class="lang-en">We leave source systems where they are, unify definitions and business rules inside one business-owned core, and build operational control tools around daily decisions in each business domain.</span>
+        <span class="lang-no">Arkitekturen kobler eksisterende kildesystemer inn i ett bedriftseid kontekstlag som driver spesialiserte styringsverktøy og sporbare AI-agenter for hvert virksomhetsområde.</span>
+        <span class="lang-en">The architecture connects existing source systems into one business-owned context layer powering specialized control tools and auditable AI agents for each business domain.</span>
       </p>
 
-      <div class="two-pillars">
-        <div class="pillar-box">
-          <div class="pillar-k">
-            <span class="lang-no">A // BEDRIFTSEID GRUNNMUR</span>
-            <span class="lang-en">A // BUSINESS-OWNED FOUNDATION</span>
+      <!-- 4 Bordered Horizontal Architecture Layer Boxes -->
+      <div class="arch-stack">
+        <div class="arch-layer">
+          <div class="arch-layer-head">
+            <span class="arch-layer-tag">
+              <span class="lang-no">LAG 04 // AI-AGENTER &amp; BESLUTNINGSSTØTTE</span>
+              <span class="lang-en">LAYER 04 // AI AGENTS &amp; DECISION SUPPORT</span>
+            </span>
           </div>
-          <h3>
-            <span class="lang-no">Sentralt styringssystem</span>
-            <span class="lang-en">Centralized Operating System</span>
-          </h3>
+          <div class="arch-layer-title">
+            <span class="lang-no">Proaktiv avviksvarsling og «svar med kvittering»</span>
+            <span class="lang-en">Proactive variance alerts and “answers with receipts”</span>
+          </div>
           <p>
-            <span class="lang-no">Kobler ERP, CRM, filer og e-post inn i en felles semantisk modell med styrte forretningsdefinisjoner og AI-orkestrering — uten å erstatte eksisterende kildesystemer.</span>
-            <span class="lang-en">Connects ERP, CRM, files, and email into a shared semantic foundation with governed business definitions and AI orchestration — without rip-and-replace of existing source systems.</span>
+            <span class="lang-no">AI-agenter overvåker data løpende, oppdager avvik mellom avtaler, ordrer og regnskap, og gir ledelse og fagteam sporbare svar med direkte kildehenvisning.</span>
+            <span class="lang-en">AI agents monitor data continuously, flag discrepancies across agreements, orders, and accounting, and give leadership and domain teams auditable answers backed by direct source citations.</span>
           </p>
         </div>
 
-        <div class="pillar-box tools">
-          <div class="pillar-k">
-            <span class="lang-no">B // OPERATIVE ARBEIDSFLATER</span>
-            <span class="lang-en">B // OPERATIONAL WORKSPACES</span>
+        <div class="arch-layer soft-primary">
+          <div class="arch-layer-head">
+            <span class="arch-layer-tag">
+              <span class="lang-no">LAG 03 // DOMENE-STYRINGSVERKTØY</span>
+              <span class="lang-en">LAYER 03 // DOMAIN CONTROL TOOLS</span>
+            </span>
           </div>
-          <h3>
-            <span class="lang-no">Desentraliserte styringsverktøy</span>
-            <span class="lang-en">Decentralized Management Tools</span>
-          </h3>
+          <div class="arch-layer-title">
+            <span class="lang-no">Skreddersydde verktøy for hvert virksomhetsområde</span>
+            <span class="lang-en">Tailored tools for each core business domain</span>
+          </div>
+          <div class="domain-chips">
+            <div class="domain-chip">
+              <span class="lang-no">Innkjøp &amp; leveranser</span>
+              <span class="lang-en">Procurement &amp; Delivery</span>
+            </div>
+            <div class="domain-chip">
+              <span class="lang-no">Finans &amp; likviditet</span>
+              <span class="lang-en">Finance &amp; Liquidity</span>
+            </div>
+            <div class="domain-chip">
+              <span class="lang-no">Salg &amp; tilbud</span>
+              <span class="lang-en">Sales &amp; Commercial</span>
+            </div>
+            <div class="domain-chip">
+              <span class="lang-no">Markedsdrift &amp; kapasitet</span>
+              <span class="lang-en">Operations &amp; Capacity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-layer amber-layer">
+          <div class="arch-layer-head">
+            <span class="arch-layer-tag">
+              <span class="lang-no">LAG 02 // SENTRALT DATAGRUNNLAG &amp; KONTEKSTLAG</span>
+              <span class="lang-en">LAYER 02 // CENTRAL DATA FOUNDATION &amp; CONTEXT LAYER</span>
+            </span>
+          </div>
+          <div class="arch-layer-title">
+            <span class="lang-no">Bedriftens egne relasjonsmodell, forretningsregler og dokumenthistorikk</span>
+            <span class="lang-en">The company's own relational model, business rules, and document history</span>
+          </div>
           <p>
-            <span class="lang-no">Oppå den samme kjernen bygges skreddersydde arbeidsflater for hvert kjerneområde i virksomheten: <strong>Innkjøp &amp; leveranser</strong>, <strong>Finans &amp; likviditet</strong>, <strong>Salg &amp; tilbud</strong> og <strong>Markedsdrift &amp; kapasitet</strong>.</span>
-            <span class="lang-en">On top of the same core, tailored control surfaces are built for each business domain: <strong>Procurement &amp; Delivery</strong>, <strong>Finance &amp; Liquidity</strong>, <strong>Sales &amp; Commercial</strong>, and <strong>Operations &amp; Capacity</strong>.</span>
+            <span class="lang-no">Kobler kunder, leverandører, kontrakter, ordrer, prosesser og regnskap i én styrt kjerne — 100 % eid av bedriften, uavhengig av hvilke AI-modeller eller verktøy som brukes på toppen.</span>
+            <span class="lang-en">Links customers, suppliers, contracts, orders, processes, and accounting in one governed core—100% owned by the business, independent of which AI models or tools run on top.</span>
           </p>
         </div>
-      </div>
 
-      <!-- Generic Business Architecture SVG -->
-      <div class="fig">
-        <svg viewBox="0 0 860 332" role="img" aria-label="Arkitekturdiagram: Sentralt styringssystem og desentraliserte styringsverktøy">
-          <!-- TOP LAYER: 4 Generic Business Domains -->
-          <rect x="20" y="14" width="820" height="100" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.8"/>
-          <text id="arch-l3-k" x="38" y="36" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--primary)">B // DESENTRALISERTE STYRINGSVERKTØY PER FORRETNINGSOMRÅDE</text>
-
-          <rect x="38" y="49" width="188" height="53" rx="4" fill="var(--surface)" stroke="var(--primary)"/>
-          <text id="arch-d1-t" x="132" y="70" font-family="var(--font-sans)" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fg)">Innkjøp &amp; leveranser</text>
-          <text id="arch-d1-s" x="132" y="88" font-family="var(--font-sans)" font-size="10" text-anchor="middle" fill="var(--muted)">Ordrer, avtaler, faktiske priser</text>
-
-          <rect x="236" y="49" width="188" height="53" rx="4" fill="var(--surface)" stroke="var(--primary)"/>
-          <text id="arch-d2-t" x="330" y="70" font-family="var(--font-sans)" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fg)">Finans &amp; likviditet</text>
-          <text id="arch-d2-s" x="330" y="88" font-family="var(--font-sans)" font-size="10" text-anchor="middle" fill="var(--muted)">Likviditet, marginer, prognoser</text>
-
-          <rect x="434" y="49" width="188" height="53" rx="4" fill="var(--surface)" stroke="var(--primary)"/>
-          <text id="arch-d3-t" x="528" y="70" font-family="var(--font-sans)" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fg)">Salg &amp; tilbud</text>
-          <text id="arch-d3-s" x="528" y="88" font-family="var(--font-sans)" font-size="10" text-anchor="middle" fill="var(--muted)">Tilbud, kontrakter, kundeverdi</text>
-
-          <rect x="632" y="49" width="190" height="53" rx="4" fill="var(--surface)" stroke="var(--primary)"/>
-          <text id="arch-d4-t" x="727" y="70" font-family="var(--font-sans)" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fg)">Markedsdrift &amp; kapasitet</text>
-          <text id="arch-d4-s" x="727" y="88" font-family="var(--font-sans)" font-size="10" text-anchor="middle" fill="var(--muted)">Kapasitet, leveranseflyt, kvalitet</text>
-
-          <line x1="430" y1="114" x2="430" y2="136" stroke="var(--primary)" stroke-width="2"/>
-          <polygon points="430,114 425,122 435,122" fill="var(--primary)"/>
-
-          <!-- MIDDLE LAYER: Business-Owned Semantic Layer & AI Orchestration Core -->
-          <rect x="20" y="136" width="820" height="86" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
-          <text id="arch-l2-k" x="38" y="158" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--amber)">A // DATA WHIP SENTRALT STYRINGSSYSTEM (SEMANTISK KJERNE &amp; AI-ORKESTRERING)</text>
-          <text id="arch-l2-t" x="38" y="180" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--fg)">Bedriftseid datamodell, styrte definisjoner, AI-agenter og eksakte beregninger</text>
-          <text id="arch-l2-s" x="38" y="200" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--amber)">«Ei konteksten; lei eller bytt ut teknologien»</text>
-
-          <line x1="430" y1="222" x2="430" y2="244" stroke="var(--muted)" stroke-width="2"/>
-          <polygon points="430,222 425,230 435,230" fill="var(--muted)"/>
-
-          <!-- BOTTOM LAYER: Existing Systems -->
-          <rect x="20" y="244" width="820" height="72" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.6"/>
-          <text id="arch-l1-k" x="38" y="267" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--muted)">EKSISTERENDE KILDER (DATA BLIR LIGGENDE DER DE ER)</text>
-          <text id="arch-l1-t" x="38" y="292" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="var(--fg)">ERP  ·  CRM  ·  Filer &amp; dokumenter  ·  E-post &amp; innboks</text>
-        </svg>
+        <div class="arch-layer">
+          <div class="arch-layer-head">
+            <span class="arch-layer-tag">
+              <span class="lang-no">LAG 01 // EKSISTERENDE KILDER</span>
+              <span class="lang-en">LAYER 01 // EXISTING SOURCES</span>
+            </span>
+          </div>
+          <div class="arch-layer-title">
+            <span class="lang-no">ERP, regnskap, CRM, kontrakter, e-post og delte filer</span>
+            <span class="lang-en">ERP, accounting, CRM, contracts, email, and shared files</span>
+          </div>
+          <p>
+            <span class="lang-no">Speiles automatisk inn i grunnmuren i bakgrunnen uten å kreve bytte av eksisterende kjernesystemer eller forstyrre pågående arbeid.</span>
+            <span class="lang-en">Mirrored automatically into the foundation in the background without requiring replacement of existing core systems or disrupting ongoing work.</span>
+          </p>
+        </div>
       </div>
 
       <!-- Interactive Snowball Effect Explorer -->
-      <div class="snowball-panel" aria-label="Snøballeffekten i praksis / The Snowball Effect in Practice">
-        <div class="sb-header">
-          <span class="sb-kicker">
-            <span class="lang-no">SNØBALLEFFEKTEN I PRAKSIS // VELG FORRETNINGSOMRÅDE</span>
-            <span class="lang-en">THE SNOWBALL EFFECT IN PRACTICE // SELECT BUSINESS DOMAIN</span>
-          </span>
+      <div class="snowball-panel" aria-label="Interaktiv snøballeffekt-utforsker / Interactive Snowball Effect Explorer">
+        <div class="sb-kicker">
+          <span class="lang-no">INTERAKTIV SNØBALLEFFEKT // KLIKK FOR Å SE GJENBRUK PER DOMENE</span>
+          <span class="lang-en">INTERACTIVE SNOWBALL EFFECT // CLICK TO EXPLORE REUSE PER DOMAIN</span>
         </div>
+        <p style="font-size:.93rem;margin-bottom:14px;max-width:none;">
+          <span class="lang-no">Når kjernebegrepene er etablert i første domene, øker gjenbruken av den sentrale grunnmuren fra 20 % til 90 % etter hvert som flere områder kobles på:</span>
+          <span class="lang-en">Once core entities are established in the first domain, reuse of the central foundation climbs from 20% to 90% as additional business areas connect:</span>
+        </p>
 
-        <div class="sb-tabs" role="group" aria-label="Velg forretningsområde / Select business domain">
+        <div class="sb-tabs" role="group" aria-label="Velg virksomhetsområde / Select business domain">
           <button type="button" class="sb-tab" data-sb="0" aria-pressed="true">
-            <span class="lang-no">1. Innkjøp &amp; leveranser</span>
-            <span class="lang-en">1. Procurement &amp; Delivery</span>
+            <span class="lang-no">1. Innkjøp &amp; leveranser (20 %)</span>
+            <span class="lang-en">1. Procurement &amp; Delivery (20%)</span>
           </button>
           <button type="button" class="sb-tab" data-sb="1" aria-pressed="false">
-            <span class="lang-no">2. Finans &amp; likviditet</span>
-            <span class="lang-en">2. Finance &amp; Liquidity</span>
+            <span class="lang-no">2. Finans &amp; likviditet (65 %)</span>
+            <span class="lang-en">2. Finance &amp; Liquidity (65%)</span>
           </button>
           <button type="button" class="sb-tab" data-sb="2" aria-pressed="false">
-            <span class="lang-no">3. Salg &amp; tilbud</span>
-            <span class="lang-en">3. Sales &amp; Commercial</span>
+            <span class="lang-no">3. Salg &amp; tilbud (80 %)</span>
+            <span class="lang-en">3. Sales &amp; Commercial (80%)</span>
           </button>
           <button type="button" class="sb-tab" data-sb="3" aria-pressed="false">
-            <span class="lang-no">4. Markedsdrift &amp; kapasitet</span>
-            <span class="lang-en">4. Operations &amp; Capacity</span>
+            <span class="lang-no">4. Markedsdrift &amp; kapasitet (90 %)</span>
+            <span class="lang-en">4. Operations &amp; Capacity (90%)</span>
           </button>
         </div>
 
-        <div class="sb-graph-wrap">
-          <svg id="sbSvg" viewBox="0 0 760 148" role="img" aria-label="Snøballeffekt: Gjenbruk av datagrunnmur og agenter">
-            <line x1="166" y1="62" x2="214" y2="62" stroke="var(--line)" stroke-width="2.5" id="edge-1-2"/>
-            <line x1="350" y1="62" x2="398" y2="62" stroke="var(--line)" stroke-width="2.5" id="edge-2-3"/>
-            <line x1="534" y1="62" x2="582" y2="62" stroke="var(--line)" stroke-width="2.5" id="edge-3-4"/>
-
-            <g id="node-0">
-              <rect x="24" y="24" width="142" height="74" rx="6" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"/>
-              <text id="node-0-t" x="95" y="53" font-family="var(--font-sans)" font-size="12" font-weight="700" text-anchor="middle" fill="var(--primary-fg)">1. Innkjøp &amp; lev.</text>
-              <text id="node-0-s" x="95" y="73" font-family="var(--font-mono)" font-size="10" text-anchor="middle" fill="var(--primary-fg)">20 % gjenbruk · ~12 uker</text>
-            </g>
-
-            <g id="node-1">
-              <rect x="214" y="24" width="136" height="74" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.8"/>
-              <text id="node-1-t" x="282" y="53" font-family="var(--font-sans)" font-size="12" font-weight="700" text-anchor="middle" fill="var(--muted)">2. Finans</text>
-              <text id="node-1-s" x="282" y="73" font-family="var(--font-mono)" font-size="10" text-anchor="middle" fill="var(--muted)">65 % gjenbruk · ~6 uker</text>
-            </g>
-
-            <g id="node-2">
-              <rect x="398" y="24" width="136" height="74" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.8"/>
-              <text id="node-2-t" x="466" y="53" font-family="var(--font-sans)" font-size="12" font-weight="700" text-anchor="middle" fill="var(--muted)">3. Salg &amp; tilbud</text>
-              <text id="node-2-s" x="466" y="73" font-family="var(--font-mono)" font-size="10" text-anchor="middle" fill="var(--muted)">80 % gjenbruk · ~4 uker</text>
-            </g>
-
-            <g id="node-3">
-              <rect x="582" y="24" width="154" height="74" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.8"/>
-              <text id="node-3-t" x="659" y="53" font-family="var(--font-sans)" font-size="12" font-weight="700" text-anchor="middle" fill="var(--muted)">4. Markedsdrift</text>
-              <text id="node-3-s" x="659" y="73" font-family="var(--font-mono)" font-size="10" text-anchor="middle" fill="var(--muted)">90 % gjenbruk · ~3 uker</text>
-            </g>
-
-            <text id="sbGraphCaption" x="380" y="128" font-family="var(--font-mono)" font-size="10.5" text-anchor="middle" fill="var(--muted)">Første område etablerer kjernen (20 % standard koblinger) som alle neste områder bygger videre på.</text>
-          </svg>
-        </div>
-
-        <div class="sb-detail">
+        <div class="sb-detail" id="sbDetail">
           <div class="sb-top-row">
-            <span class="sb-status" id="sbStatus">OMRÅDE 01 · ETABLERER KJERNEN</span>
-            <span class="sb-time-pill" id="sbTimePill">Tid til verdi: ~12 uker</span>
+            <div class="sb-badges">
+              <span class="sb-status" id="sbStatus">STEG 01 · ETABLERER GRUNNMUREN</span>
+              <span class="sb-time" id="sbTime">Tid til drift: 8–12 uker</span>
+            </div>
+            <span class="sb-pct-badge" id="sbPctLabel">20 % gjenbruk — etablerer grunnmuren</span>
           </div>
-
-          <div class="sb-split-labels">
-            <span class="lbl-reused" id="sbReusedLabel">Gjenbrukte data- &amp; agentkomponenter: 20 %</span>
-            <span class="lbl-new" id="sbNewLabel">Ny domene- og kjernemodellering: 80 %</span>
+          <div class="sb-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="sbProgressBar">
+            <div class="sb-bar-fill" id="sbBarFill" style="width:20%"></div>
           </div>
-          <div class="sb-bar-track" role="img" aria-label="Andel gjenbrukte komponenter versus ny bygging">
-            <div class="sb-bar-reused" id="sbBarReused" style="width:20%"></div>
-            <div class="sb-bar-new" id="sbBarNew" style="width:80%"></div>
-          </div>
-
           <h4 id="sbTitle">1. Innkjøp &amp; leveranser</h4>
           <div class="sb-cols">
             <div class="sb-col">
-              <div class="sb-col-lbl" id="sbLbl1">Gjenbrukt fra kjernen</div>
-              <p id="sbCol1">Standard koblinger mot ERP, dokumentarkiv og innboks (20 %) setter opp den felles relasjonsmodellen for leverandører, kontrakter og ordrer.</p>
+              <div class="sb-col-lbl" id="sbLbl1">Datagrunnlag &amp; koblinger</div>
+              <p id="sbCol1">ERP-grunndata, leverandørregister, avtalearkiv, ordrebekreftelser og dedikert innboks samles i bedriftens sentrale relasjonsmodell.</p>
             </div>
             <div class="sb-col">
-              <div class="sb-col-lbl" id="sbLbl2">Bygges spesifikt for området</div>
-              <p id="sbCol2">Kontrollflate for bestillinger, milepæler, avviksvarsling og løpende oversikt over faktiske bundne priser opp mot estimater.</p>
+              <div class="sb-col-lbl" id="sbLbl2">Styringsverktøy &amp; AI-agenter</div>
+              <p id="sbCol2">Automatisk kobling av dokumenter til riktig ordre og avtale, samt tidlig varsling ved avvik i pris, volum eller leveringsfrist.</p>
             </div>
             <div class="sb-col">
               <div class="sb-col-lbl" id="sbLbl3">Operativ effekt</div>
-              <p id="sbCol3">Full sporbarhet fra avtale og e-postavklaring til leveranse og faktura, slik at kostnadssprekker og forsinkelser fanges opp tidlig.</p>
+              <p id="sbCol3">Full oversikt over bundne forpliktelser mot estimater og endringsordre i sanntid uten manuelle regneark.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4 — EKSTERNE REFERANSER -->
+    <!-- 7. SECTION 05 // EKSTERNE REFERANSER OG DOKUMENTERT EFFEKT -->
     <section id="referanser">
       <div class="sec-tag">
-        <span class="lang-no">04 // EKSTERNE REFERANSER</span>
-        <span class="lang-en">04 // EXTERNAL BENCHMARKS</span>
+        <span class="lang-no">05 // EKSTERNE REFERANSER OG DOKUMENTERT EFFEKT</span>
+        <span class="lang-en">05 // EXTERNAL BENCHMARKS &amp; PROVEN IMPACT</span>
       </div>
       <h2>
-        <span class="lang-no">Dokumentert effekt: Norske foregangsselskaper og bransjereferanser</span>
-        <span class="lang-en">Proven impact: Norwegian frontrunners and industry benchmarks</span>
+        <span class="lang-no">Dokumenterte resultater fra norske og internasjonale referanser</span>
+        <span class="lang-en">Documented results from Norwegian and international benchmarks</span>
       </h2>
       <p>
-        <span class="lang-no">Ledende norske virksomheter og internasjonal bransjedokumentasjon bekrefter hva som skjer når en felles datagrunnmur kombineres med målrettede styringsverktøy og styrte agenter i linjen.</span>
-        <span class="lang-en">Leading Norwegian organizations and international industry benchmarks confirm what happens when a shared data foundation is paired with domain-specific control tools and governed agents on the front line.</span>
+        <span class="lang-no">Både arkitekturen (styrt semantisk datagrunnmur med spesialiserte verktøy på toppen) og leveransemodellen (tospann mellom strateg og ingeniør) er dokumentert hos ledende aktører.</span>
+        <span class="lang-en">Both the architecture (a governed semantic data foundation with specialized tools on top) and the delivery model (pairing a strategist and an engineer) are proven across leading organizations.</span>
       </p>
 
-      <div class="bench-stack">
-        <!-- CARD 1: NBIM -->
-        <article class="bench-card">
-          <div class="bench-top">
-            <span class="bench-kicker">
-              <span class="lang-no">Norsk foregangsselskap // Kapitalforvaltning</span>
-              <span class="lang-en">Norwegian Frontrunner // Global Asset Management</span>
-            </span>
-            <span class="bench-src">
-              <span class="lang-no">Kilde: dbt Labs kundecase &amp; NBIM Data Engineering Showcase (2026)</span>
-              <span class="lang-en">Source: dbt Labs Customer Case &amp; NBIM Data Engineering Showcase (2026)</span>
-            </span>
+      <div class="bench-grid">
+        <!-- Card 1: NBIM -->
+        <div class="bench-card">
+          <div class="bench-tag">
+            <span class="lang-no">Norsk referanse · Kapitalforvaltning</span>
+            <span class="lang-en">Norwegian Benchmark · Asset Management</span>
           </div>
-          <h3>Norges Bank Investment Management (NBIM)</h3>
+          <h3>NBIM (Oljefondet)</h3>
+          <div class="bench-metrics">
+            <div class="bm-item">
+              <div class="bm-val">10x</div>
+              <div class="bm-lbl">
+                <span class="lang-no">brukeradopsjon</span>
+                <span class="lang-en">user adoption</span>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Kraftig kutt</span>
+                <span class="lang-en">Sharp drop</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">i ad hoc-forespørsler</span>
+                <span class="lang-en">in ad-hoc requests</span>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-val">100+</div>
+              <div class="bm-lbl">
+                <span class="lang-no">produksjonsagenter</span>
+                <span class="lang-en">production agents</span>
+              </div>
+            </div>
+          </div>
           <p>
-            <span class="lang-no">Forvalter Statens pensjonsfond utland (~1,5 % av verdens børsnoterte selskaper) på tvers av Oslo, New York og Singapore med over 150 utviklere og 30+ prosjekter samlet på én felles datagrunnmur.</span>
-            <span class="lang-en">Manages Norway's Government Pension Fund Global (~1.5% of all listed companies worldwide) across Oslo, New York, and Singapore with 150+ developers and 30+ projects unified on one shared data foundation.</span>
+            <span class="lang-no">På tvers av 150+ utviklere og 30+ prosjekter bygget på styrte semantiske definisjoner («svar med kvittering») oppnådde NBIM 10x brukeradopsjon blant ikke-tekniske ansatte, kraftig kutt i ad hoc-forespørsler til dataingeniører og 100+ produksjonsagenter i daglig drift.</span>
+            <span class="lang-en">Across 150+ developers and 30+ projects built on governed semantic definitions (“answers with receipts”), NBIM achieved 10x user adoption among non-technical staff, a sharp drop in ad-hoc requests to data engineers, and 100+ production agents running daily.</span>
           </p>
+        </div>
 
-          <div class="kpi-pills">
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">10x brukeradopsjon</span>
-                <span class="lang-en">10x user adoption</span>
-              </strong>
-              <span>
-                <span class="lang-no">sammenlignet med tidligere datakatalog da ansatte fikk spørre mot styrte definisjoner</span>
-                <span class="lang-en">compared to previous data catalog when staff queried governed definitions</span>
-              </span>
-            </div>
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">Færre ad hoc-forespørsler</span>
-                <span class="lang-en">Fewer ad hoc requests</span>
-              </strong>
-              <span>
-                <span class="lang-no">kraftig fall i bestillinger til dataingeniørene når fagteam henter egne tall</span>
-                <span class="lang-en">sharp drop in manual requests to data engineers as business teams self-serve</span>
-              </span>
-            </div>
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">100+ produksjonsagenter</span>
-                <span class="lang-en">100+ production agents</span>
-              </strong>
-              <span>
-                <span class="lang-no">overvåker datakvalitet, flagger avvik og sender automatiske morgenbriefer</span>
-                <span class="lang-en">monitor data quality, flag anomalies, and deliver automated morning briefs</span>
-              </span>
-            </div>
-          </div>
-
-          <ul class="bench-bullets">
-            <li>
-              <span class="lang-no"><strong>10x høyere brukeradopsjon:</strong> Sammenlignet med NBIMs tidligere datakatalog økte bruken tidoblet da ikke-tekniske ansatte fikk stille spørsmål direkte mot styrte forretningsdefinisjoner («svar med kvittering» i stedet for gjetting).</span>
-              <span class="lang-en"><strong>10x higher user adoption:</strong> Compared to NBIM's legacy data catalog, usage grew tenfold when non-technical staff could query governed business definitions directly ("answers with receipts" rather than guesswork).</span>
-            </li>
-            <li>
-              <span class="lang-no"><strong>Kraftig kutt i ad hoc-forespørsler:</strong> Faggrupper på tvers av virksomheten henter og kvalitetssikrer egne tall direkte i verktøyene i stedet for å sende manuelle bestillinger inn til dataingeniørteamet.</span>
-              <span class="lang-en"><strong>Sharp drop in ad hoc requests:</strong> Business teams across the organization retrieve and verify their own figures directly in the tools instead of filing manual requests with the data engineering team.</span>
-            </li>
-            <li>
-              <span class="lang-no"><strong>100+ produksjonsagenter i daglig drift:</strong> Over hundre aktive agenter overvåker datakvalitet løpende, flagger avvik proaktivt og leverer automatiserte morgenbriefer på tvers av 150+ utviklere og 30+ prosjekter på én felles grunnmur.</span>
-              <span class="lang-en"><strong>100+ production agents in daily operation:</strong> Over a hundred active agents continuously monitor data quality, flag anomalies proactively, and deliver automated morning briefs across 150+ developers and 30+ projects on one shared foundation.</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- CARD 2: EASEE -->
-        <article class="bench-card">
-          <div class="bench-top">
-            <span class="bench-kicker">
-              <span class="lang-no">Norsk foregangsselskap // Maskinvare &amp; sanntidsdrift</span>
-              <span class="lang-en">Norwegian Frontrunner // Hardware &amp; Live Operations</span>
-            </span>
-            <span class="bench-src">
-              <span class="lang-no">Kilde: Easee Connected Insights</span>
-              <span class="lang-en">Source: Easee Connected Insights</span>
-            </span>
+        <!-- Card 2: Easee -->
+        <div class="bench-card">
+          <div class="bench-tag">
+            <span class="lang-no">Norsk referanse · Teknologi &amp; maskinvare</span>
+            <span class="lang-en">Norwegian Benchmark · Technology &amp; Hardware</span>
           </div>
           <h3>Easee</h3>
+          <div class="bench-metrics">
+            <div class="bm-item">
+              <div class="bm-val">90 %</div>
+              <div class="bm-lbl">
+                <span class="lang-no">løst eksternt</span>
+                <span class="lang-en">resolved remotely</span>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-val">99,5 %</div>
+              <div class="bm-lbl">
+                <span class="lang-no">oppetid</span>
+                <span class="lang-en">uptime</span>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-val">169 år</div>
+              <div class="bm-lbl">
+                <span class="lang-no">MTBF (1M+ enheter)</span>
+                <span class="lang-en">MTBF (1M+ units)</span>
+              </div>
+            </div>
+          </div>
           <p>
-            <span class="lang-no">Norsk elbillader-produsent som driver hele operasjonen på en felles sanntids-datagrunnmur med over 260 datapunkter per lader på tvers av mer enn 1 million tilkoblede enheter.</span>
-            <span class="lang-en">Norwegian EV charger manufacturer running its entire operation on a unified real-time data foundation tracking 260+ telemetry points per charger across more than 1 million connected units.</span>
+            <span class="lang-no">Ved å samle 260+ datapunkter per enhet på tvers av over 1 million tilkoblede ladere i én enhetlig datagrunnmur, løser Easee 90 % av supportsaker eksternt uten utrykning og opprettholder 99,5 % oppetid og 169 års MTBF.</span>
+            <span class="lang-en">By unifying 260+ data points per unit across 1M+ connected devices into one unified data foundation, Easee resolves 90% of support cases remotely without field dispatch while sustaining 99.5% uptime and 169 years MTBF.</span>
           </p>
+        </div>
 
-          <div class="kpi-pills">
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">90 % løst eksternt</span>
-                <span class="lang-en">90% resolved remotely</span>
-              </strong>
-              <span>
-                <span class="lang-no">av supportsaker løses uten fysisk utrykning av elektriker</span>
-                <span class="lang-en">of support cases resolved without dispatching an electrician</span>
-              </span>
+        <!-- Card 3: Cognizant -->
+        <div class="bench-card amber-bench">
+          <div class="bench-tag">
+            <span class="lang-no">Industriell leveransemodell · Two-in-a-Box</span>
+            <span class="lang-en">Industrial Delivery Model · Two-in-a-Box</span>
+          </div>
+          <h3>Cognizant («Two-in-a-Box»)</h3>
+          <div class="bench-metrics">
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Industriell</span>
+                <span class="lang-en">Industrial</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">skala</span>
+                <span class="lang-en">scale</span>
+              </div>
             </div>
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">99,5 % oppetid</span>
-                <span class="lang-en">99.5% uptime</span>
-              </strong>
-              <span>
-                <span class="lang-no">pålitelighet på tvers av over 1 million installerte ladere</span>
-                <span class="lang-en">reliability across more than 1 million installed chargers</span>
-              </span>
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Strateg +</span>
+                <span class="lang-en">Strategist +</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">Teknolog i par</span>
+                <span class="lang-en">Technologist pair</span>
+              </div>
             </div>
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">169 år MTBF</span>
-                <span class="lang-en">169 yrs MTBF</span>
-              </strong>
-              <span>
-                <span class="lang-no">gjennomsnittlig tid mellom feil gjennom kontinuerlig driftsdata</span>
-                <span class="lang-en">mean time between failures driven by continuous operational telemetry</span>
-              </span>
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Kontinuerlig</span>
+                <span class="lang-en">Continuous</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">kundeverdi</span>
+                <span class="lang-en">client value</span>
+              </div>
             </div>
           </div>
-        </article>
-
-        <!-- CARD 3: McKINSEY QUANTUMBLACK (EXTERNAL REFERENCE) -->
-        <article class="bench-card global">
-          <div class="bench-top">
-            <span class="bench-kicker">
-              <span class="lang-no">Ekstern bransjereferanse // Oktober 2026</span>
-              <span class="lang-en">External Industry Reference // October 2026</span>
-            </span>
-            <span class="bench-src">
-              <span class="lang-no">Kilde: QuantumBlack, AI by McKinsey (Oktober 2026)</span>
-              <span class="lang-en">Source: QuantumBlack, AI by McKinsey (October 2026)</span>
-            </span>
-          </div>
-          <h3>McKinsey QuantumBlack: <em>The AI operating system</em></h3>
           <p>
-            <span class="lang-no">Ekstern bransjeanalyse som bekrefter verdien av et sentralt AI-operativsystem med gjenbrukbar semantisk kontekst fremfor isolerte enkeltverktøy, oppsummert i prinsippet <strong>«Ei konteksten; lei eller bytt ut teknologien»</strong>.</span>
-            <span class="lang-en">External industry validation confirming the value of a central AI operating system with reusable semantic context over isolated point solutions, anchored in the principle: <strong>"Own the context; rent or replace the technology."</strong></span>
+            <span class="lang-no">Industriell og kommersiell referanse for paring av forretningsstrateg og teknisk leveranseleder side om side hos kunden — arbeidsmetoden som drev veksten fra spin-out til børsnotert global leder.</span>
+            <span class="lang-en">Industrial and commercial benchmark for pairing a business strategist and technical delivery lead side-by-side at the customer—the execution model behind its growth from spin-out to global publicly traded leader.</span>
           </p>
+        </div>
 
-          <div class="kpi-pills">
-            <div class="kpi-pill">
-              <strong>
-                <span class="lang-no">~12 uker</span>
-                <span class="lang-en">~12 weeks</span>
-              </strong>
-              <span>
-                <span class="lang-no">til dokumentert forretningsverdi i første domene</span>
-                <span class="lang-en">to documented business value in the first domain</span>
-              </span>
+        <!-- Card 4: McKinsey QuantumBlack -->
+        <div class="bench-card amber-bench">
+          <div class="bench-tag">
+            <span class="lang-no">Ekstern bransjevalidering · AI Operating System</span>
+            <span class="lang-en">External Industry Validation · AI Operating System</span>
+          </div>
+          <h3>McKinsey QuantumBlack (AI Operating System)</h3>
+          <div class="bench-metrics">
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Kontekst</span>
+                <span class="lang-en">Context</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">over verktøy</span>
+                <span class="lang-en">over tools</span>
+              </div>
             </div>
-            <div class="kpi-pill">
-              <strong>50 %</strong>
-              <span>
-                <span class="lang-no">raskere tid til ROI for hvert nytt forretningsområde</span>
-                <span class="lang-en">faster time to ROI for each new business domain</span>
-              </span>
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Agentisk</span>
+                <span class="lang-en">Agentic</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">arbeidsflyt</span>
+                <span class="lang-en">workflows</span>
+              </div>
             </div>
-            <div class="kpi-pill">
-              <strong>10x</strong>
-              <span>
-                <span class="lang-no">raskere planleggings- og beslutningssykluser</span>
-                <span class="lang-en">faster planning and decision cycles</span>
-              </span>
+            <div class="bm-item">
+              <div class="bm-val">
+                <span class="lang-no">Skalerbar</span>
+                <span class="lang-en">Scalable</span>
+              </div>
+              <div class="bm-lbl">
+                <span class="lang-no">arkitektur</span>
+                <span class="lang-en">architecture</span>
+              </div>
             </div>
           </div>
-        </article>
+          <p>
+            <span class="lang-no">Ekstern bransjevalidering som bekrefter at virksomheter som bygger og eier sin egen semantiske grunnmur fremfor å kjøpe isolerte enkeltverktøy, skaper varig konkurransefortrinn og raskere avkastning på AI.</span>
+            <span class="lang-en">External industry validation confirming that businesses building and owning their semantic foundation rather than buying isolated point tools create lasting competitive advantage and faster AI returns.</span>
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 5 — PRAKSIS-CASE (ANONYMISERT MARITIM VEKSTBEDRIFT) -->
-    <section id="caset">
+    <!-- 8. SECTION 06 // PRAKSIS-CASE: ANONYMISERT MARITIMT VEKSTSELSKAP -->
+    <section id="praksis">
       <div class="sec-tag">
-        <span class="lang-no">05 // PRAKSIS-CASE (ANONYMISERT)</span>
-        <span class="lang-en">05 // PRACTICE CASE (ANONYMIZED)</span>
+        <span class="lang-no">06 // PRAKSIS-CASE: ANONYMISERT MARITIMT VEKSTSELSKAP</span>
+        <span class="lang-en">06 // PRACTICE CASE: ANONYMIZED MARITIME GROWTH COMPANY</span>
       </div>
       <h2>
-        <span class="lang-no">Anonymisert maritim vekstbedrift: Sentralt styringssystem bygget på 6 måneder</span>
-        <span class="lang-en">Anonymized maritime growth business: Central operating system built in 6 months</span>
+        <span class="lang-no">Fra spredte kilder til full prosjekt- og driftskontroll i et komplekst nybyggprosjekt</span>
+        <span class="lang-en">From scattered sources to full project and operational control in a complex vessel newbuild</span>
       </h2>
 
-      <div class="case-banner">
-        <p class="strong-lead" style="margin-bottom:10px;max-width:none;">
-          <span class="lang-no"><strong>Utgangspunkt:</strong> En nordisk vekstbedrift i maritim sektor med høy operativ kompleksitet, mange underleverandører og kritisk informasjon spredt på ERP, regneark, tekniske tegninger og e-post.</span>
-          <span class="lang-en"><strong>Starting point:</strong> A Nordic growth business in the maritime sector with high operational complexity, numerous subcontractors, and critical records scattered across ERP, spreadsheets, technical drawings, and email.</span>
-        </p>
-        <p style="margin-bottom:0;max-width:none;">
-          <span class="lang-no">I stedet for å kjøpe et stivt standardsystem bygget én dataingeniør og én forretningsstrateg bedriftens eget sentrale styringssystem på tvers av økonomi, salg, drift og nybygg <strong>~90 % raskere og rimeligere</strong> enn ved tidligere selskapsbygg. Oppå kjernen lanserte vi et skreddersydd operativt styringsverktøy for et komplekst nybyggprosjekt av to helelektriske fartøy — og samme datagrunnmur gjenbrukes nå direkte inn i prototyper for <strong>finans og likviditet</strong> samt <strong>ombygging av eksisterende fartøy</strong>.</span>
-          <span class="lang-en">Instead of buying a rigid off-the-shelf system, one data engineer and one business strategist built the company's own central operating system across finance, sales, operations, and newbuild <strong>~90% faster and at ~90% lower cost</strong> than previous company builds. On top of the core, we launched a tailored operational control tool for a complex two-vessel all-electric newbuild project — and the exact same data foundation is now being reused directly in prototypes for <strong>finance and liquidity</strong> as well as <strong>retrofitting existing vessels</strong>.</span>
-        </p>
+      <div class="case-panel">
+        <div class="case-grid">
+          <div class="case-box">
+            <div class="case-lbl">
+              <span class="lang-no">UTGANGSPUNKTET // FRAGMENTERT PROSJEKTINFORMASJON</span>
+              <span class="lang-en">STARTING POINT // FRAGMENTED PROJECT INFORMATION</span>
+            </div>
+            <p>
+              <span class="lang-no">I et komplekst nybyggprosjekt for to helelektriske fartøy var regnskap, innkjøpsordre, tegninger, leverandøravtaler og tekniske avklaringer spredt mellom ERP, delte filområder og e-post. Nøkkelpersoner brukte verdifull tid på å sammenstille tall manuelt for ledelse og styre.</span>
+              <span class="lang-en">In a complex newbuild project for two all-electric vessels, accounting, purchase orders, drawings, supplier contracts, and technical clarifications were scattered across ERP, shared drives, and email. Key people spent valuable time assembling numbers manually for management and the board.</span>
+            </p>
+          </div>
 
-        <div class="case-stats-3">
-          <div class="c-stat">
-            <b>~90 %</b>
-            <span>
-              <span class="lang-no">raskere og rimeligere grunnmur på tvers av økonomi, salg, drift og nybygg.</span>
-              <span class="lang-en">faster and lower-cost foundation across finance, sales, operations, and newbuild.</span>
-            </span>
-          </div>
-          <div class="c-stat">
-            <b>
-              <span class="lang-no">Nybygg-verktøy i drift</span>
-              <span class="lang-en">Live Newbuild Tool</span>
-            </b>
-            <span>
-              <span class="lang-no">kobler komponenter, leverandører, prosesser, innkjøp, prosjektinnboks og bundne priser mot estimater.</span>
-              <span class="lang-en">links components, suppliers, processes, procurement, project inbox, and committed costs vs. estimates.</span>
-            </span>
-          </div>
-          <div class="c-stat">
-            <b>
-              <span class="lang-no">Snøballeffekt i gang</span>
-              <span class="lang-en">Snowball Underway</span>
-            </b>
-            <span>
-              <span class="lang-no">grunnmuren fra nybygg gjenbrukes nå direkte i prototyper for finans/likviditet og fartøyombygging.</span>
-              <span class="lang-en">the newbuild foundation is now reused directly in prototypes for finance/liquidity and vessel retrofits.</span>
-            </span>
+          <div class="case-box now">
+            <div class="case-lbl">
+              <span class="lang-no">LØSNING &amp; EFFEKT // SAMLET DATABASE OG PROSJEKTINNBOKS</span>
+              <span class="lang-en">SOLUTION &amp; IMPACT // UNIFIED DATABASE &amp; PROJECT INBOX</span>
+            </div>
+            <p>
+              <span class="lang-no">Duoen bygde en enhetlig database som kobler komponenter, leverandører, kontrakter, dokumenter og innkjøp, kombinert med en dedikert prosjektinnboks. Ledelse og styre ser totaler og nøyaktig hvor stor andel av budsjettet som hviler på faktiske priser kontra estimater — og grunnmuren gjenbrukes nå videre i fartøysdrift, finans/likviditet og ombygging av fartøy.</span>
+              <span class="lang-en">The duo built a unified database linking components, suppliers, contracts, documents, and procurement, paired with a dedicated project inbox. Management and the board see totals and the exact share of the budget backed by committed actuals vs. estimates—and the foundation is now reused across vessel operations, finance/liquidity, and vessel conversion.</span>
+            </p>
           </div>
         </div>
-      </div>
 
-      <div class="case-grid">
-        <div class="case-box">
-          <div class="case-lbl">
-            <span class="lang-no">FØR: SPREDTE SYSTEMER OG MANUELL OVERSIKT</span>
-            <span class="lang-en">BEFORE: SCATTERED SYSTEMS &amp; MANUAL OVERSIGHT</span>
+        <div class="case-kpi-3">
+          <div class="cs-item">
+            <div class="cs-k">
+              <span class="lang-no">~50 % lavere byggekostnad</span>
+              <span class="lang-en">~50% lower build cost</span>
+            </div>
+            <p>
+              <span class="lang-no">Etablert til omtrent halve kostnaden og langt raskere enn tradisjonelle system- og integrasjonsprosjekter.</span>
+              <span class="lang-en">Established at roughly half the cost and far faster than traditional system and integration projects.</span>
+            </p>
           </div>
-          <p>
-            <span class="lang-no">Regnskap og innkjøpsordrer lå i ERP, mens tegninger, avtaler og avklaringer lå spredt i filområder og e-posttråder. Nøkkelpersoner brukte mye tid på manuell sammenstilling for å se status og avvik.</span>
-            <span class="lang-en">Accounting and purchase orders sat in ERP, while drawings, contracts, and clarifications were scattered across shared drives and email threads. Key people spent heavy time reconciling status and deviations by hand.</span>
-          </p>
-        </div>
 
-        <div class="case-box now">
-          <div class="case-lbl">
-            <span class="lang-no">NÅ: SANNTIDSKONTROLL FOR LEDELSE OG STYRE</span>
-            <span class="lang-en">NOW: REAL-TIME CONTROL FOR MANAGEMENT &amp; BOARD</span>
+          <div class="cs-item">
+            <div class="cs-k">
+              <span class="lang-no">Live i drift (nybyggprosjekt)</span>
+              <span class="lang-en">Live in production (newbuild project)</span>
+            </div>
+            <p>
+              <span class="lang-no">Daglig styringsverktøy for prosjektledelse, ledelse og styre med full sporing fra dokument til bundet kostnad.</span>
+              <span class="lang-en">Daily control tool for project leads, management, and the board with full traceability from document to committed cost.</span>
+            </p>
           </div>
-          <p>
-            <span class="lang-no">Ledelse og styre ser løpende bundne priser opp mot estimater og fremdrift i nybyggprosjektet, fanger opp endringer i prosjektinnboksen tidlig, og skalerer samme grunnmur til finans og ombygging.</span>
-            <span class="lang-en">Management and the board track committed costs against estimates and schedule in the newbuild project in real time, catch project inbox updates early, and scale the same core to finance and retrofits.</span>
-          </p>
+
+          <div class="cs-item">
+            <div class="cs-k">
+              <span class="lang-no">Gjenbrukt videre (drift, finans, ombygging)</span>
+              <span class="lang-en">Reused further (operations, finance, conversion)</span>
+            </div>
+            <p>
+              <span class="lang-no">Samme datakjerne og prosjektinnboks skaleres nå direkte over i fartøysdrift, likviditetsstyring og ombyggingsprosjekter.</span>
+              <span class="lang-en">The same data core and project inbox now scale directly into vessel operations, liquidity management, and vessel conversion programs.</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6 — SAMSPILLSMODELLEN & 12-UKERS BYGGEMODELL -->
+    <!-- 9. SECTION 07 // SLIK KOMMER VI I GANG -->
     <section id="oppstart">
       <div class="sec-tag">
-        <span class="lang-no">06 // SAMSPILLSMODELLEN &amp; OPPSTART</span>
-        <span class="lang-en">06 // DUAL COMPETENCY SYNERGY &amp; 12-WEEK BUILD MODEL</span>
+        <span class="lang-no">07 // SLIK KOMMER VI I GANG</span>
+        <span class="lang-en">07 // HOW WE GET STARTED</span>
       </div>
       <h2>
-        <span class="lang-no">Produkt- og dataingeniørkunst + selskapsbygging gir varig eierskap</span>
-        <span class="lang-en">Product &amp; data engineering + company-building delivers lasting ownership</span>
+        <span class="lang-no">Fra første kartlegging til bedriftseid operativsystem på 12 uker</span>
+        <span class="lang-en">From initial discovery to a company-owned operating system in 12 weeks</span>
       </h2>
-      <p class="strong-lead">
-        <span class="lang-no">Grunnen til at vi bygger raskt og treffsikkert er kombinasjonen av to disipliner som sjelden sitter sammen: solid erfaring med å bygge teknologiske produkter og datainfrastruktur, kombinert med operativ erfaring fra å bygge selskaper og lede folk i endring.</span>
-        <span class="lang-en">The reason we build rapidly and accurately is the combination of two disciplines rarely found together: deep experience engineering technological products and data infrastructure, paired with hands-on experience building companies and coaching teams through change.</span>
-      </p>
 
-      <!-- Non-Overlapping Dual-Circle SVG Diagram (viewBox="0 0 800 420") -->
-      <div class="fig">
-        <svg viewBox="0 0 800 420" role="img" aria-label="Samspillsmodellen: Teknologiske produkter & dataarkitektur og Selskapsbygging & operativ forankring">
-          <defs>
-            <marker id="mt" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-t"/></marker>
-            <marker id="mh" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-h"/></marker>
-          </defs>
-
-          <!-- Left & Right Circles -->
-          <circle cx="290" cy="210" r="154" class="c-tech"/>
-          <circle cx="510" cy="210" r="154" class="c-human"/>
-
-          <!-- Left Column (x=172, clear of center pill) -->
-          <text id="duo-tech-t" x="172" y="132" class="t-title tt">Teknologiske produkter &amp; data</text>
-          <text id="duo-tech-1" x="172" y="170" class="t-item">Dataingeniørkunst</text>
-          <text id="duo-tech-2" x="172" y="195" class="t-item">Semantisk modell</text>
-          <text id="duo-tech-3" x="172" y="220" class="t-item">Skreddersydde verktøy</text>
-          <text id="duo-tech-4" x="172" y="245" class="t-item">AI-agenter &amp; innboks</text>
-
-          <!-- Right Column (x=628, clear of center pill) -->
-          <text id="duo-hum-t" x="628" y="132" class="t-title th">Selskapsbygging &amp; forankring</text>
-          <text id="duo-hum-1" x="628" y="170" class="t-item">Strategisk forståelse</text>
-          <text id="duo-hum-2" x="628" y="195" class="t-item">Empatisk oversettelse</text>
-          <text id="duo-hum-3" x="628" y="220" class="t-item">Daglig trening i bruk</text>
-          <text id="duo-hum-4" x="628" y="245" class="t-item">Forankring i ledelse/styre</text>
-
-          <!-- Center Pill -->
-          <rect x="292" y="189" width="216" height="42" rx="6" class="duo-pill"/>
-          <text id="duo-center" x="400" y="210" class="duo-t">Bedriftens fagteam &amp; eierskap</text>
-
-          <!-- Top & Bottom Feedback Arcs -->
-          <path d="M 225 72 Q 400 -4 575 72" class="arc arc-t" marker-end="url(#mt)"/>
-          <text id="duo-arc-top" x="400" y="24" class="arc-l tt">Skreddersydde styringsverktøy</text>
-
-          <path d="M 575 348 Q 400 424 225 348" class="arc arc-h" marker-end="url(#mh)"/>
-          <text id="duo-arc-bot" x="400" y="402" class="arc-l th">Daglig bruk, innsikt &amp; snøballeffekt</text>
-        </svg>
-      </div>
-
-      <!-- 3-Step Build & Handover Model -->
-      <div class="roadmap-3">
-        <div class="road-card">
-          <div class="road-wk">
-            <span class="lang-no">Steg 01 // Uke 1–4</span>
-            <span class="lang-en">Step 01 // Weeks 1–4</span>
+      <div class="steps-3">
+        <div class="step-card">
+          <div class="step-badge">
+            <span class="lang-no">STEG 1 · UKE 1–2</span>
+            <span class="lang-en">STEP 1 · WEEKS 1–2</span>
           </div>
           <h3>
-            <span class="lang-no">1. Koble sammen &amp; modellere</span>
-            <span class="lang-en">1. Connect &amp; Model</span>
+            <span class="lang-no">Kartlegging &amp; arbeidsflyt</span>
+            <span class="lang-en">Discovery &amp; workflow mapping</span>
           </h3>
           <p>
-            <span class="lang-no">Kartlegging av nøkkelbeslutninger og speiling av ERP, CRM, filer og e-post inn i bedriftens egen semantiske datamodell — uten å forstyrre driften.</span>
-            <span class="lang-en">Mapping key decisions and mirroring ERP, CRM, files, and email into your business-owned semantic data model — without disrupting daily operations.</span>
+            <span class="lang-no">Vi setter oss ned med områdeansvarlige for å forstå hvordan arbeidet faktisk foregår, hvor beslutninger stopper opp, og hvilke kilder (ERP, filer, e-post) som kobles sammen i bakgrunnen.</span>
+            <span class="lang-en">We sit with domain leads to understand how work actually happens, where decisions stall, and which sources (ERP, files, email) connect in the background.</span>
           </p>
         </div>
 
-        <div class="road-card">
-          <div class="road-wk">
-            <span class="lang-no">Steg 02 // Uke 5–8</span>
-            <span class="lang-en">Step 02 // Weeks 5–8</span>
+        <div class="step-card">
+          <div class="step-badge">
+            <span class="lang-no">STEG 2 · UKE 3–8</span>
+            <span class="lang-en">STEP 2 · WEEKS 3–8</span>
           </div>
           <h3>
-            <span class="lang-no">2. Bygge første styringsverktøy</span>
-            <span class="lang-en">2. Build First Management Tool</span>
+            <span class="lang-no">Grunnmur &amp; første styringsverktøy</span>
+            <span class="lang-en">Foundation &amp; first control tool</span>
           </h3>
           <p>
-            <span class="lang-no">Bygging av første domeneverktøy og styrte AI-agenter sammen med fagansvarlige, slik at priser, avvik og fremdrift blir synlige i sanntid.</span>
-            <span class="lang-en">Building the first domain tool and governed AI agents alongside domain leads, surfacing live prices, deviations, and progress in real time.</span>
+            <span class="lang-no">Vi bygger bedriftens egne relasjonsmodell og lanserer første skreddersydde styringsverktøy med AI-agenter og sanntidsoversikt rundt fagteamets viktigste tall og avvik.</span>
+            <span class="lang-en">We build the company's own relational model and launch the first tailored control tool with AI agents and real-time visibility around the domain team's core numbers and variances.</span>
           </p>
         </div>
 
-        <div class="road-card phase3">
-          <div class="road-wk">
-            <span class="lang-no">Steg 03 // Uke 9–12</span>
-            <span class="lang-en">Step 03 // Weeks 9–12</span>
+        <div class="step-card">
+          <div class="step-badge">
+            <span class="lang-no">STEG 3 · UKE 9–12</span>
+            <span class="lang-en">STEP 3 · WEEKS 9–12</span>
           </div>
           <h3>
-            <span class="lang-no">3. Trene opp &amp; overlevere eierskap</span>
-            <span class="lang-en">3. Coach &amp; Hand Over Ownership</span>
+            <span class="lang-no">Trening, eierskap &amp; neste domene</span>
+            <span class="lang-en">Coaching, ownership &amp; next domain</span>
           </h3>
           <p>
-            <span class="lang-no">Daglig trening til bedriftens egne folk eier og videreutvikler verktøyet selv, etterfulgt av rask utrulling til neste forretningsområde på halvparten av tiden.</span>
-            <span class="lang-en">Daily coaching until your own people own and evolve the tool independently, followed by rapid rollout into the next business domain in half the time.</span>
+            <span class="lang-no">Tett oppfølging til områdeansvarlige driver verktøyet og retter avvik selv — før den samme datagrunnmuren gjenbrukes til å rulle ut neste forretningsområde på få uker.</span>
+            <span class="lang-en">Close coaching until domain leads run the tool and resolve anomalies independently—before reusing the exact same data foundation to roll out the next business domain in weeks.</span>
           </p>
-        </div>
-      </div>
-
-      <!-- Two Engagement Tracks -->
-      <div class="cta-box">
-        <div class="cta-kicker">
-          <span class="lang-no">TO SAMARBEIDSSPOR // NESTE STEG</span>
-          <span class="lang-en">TWO COLLABORATION TRACKS // NEXT STEPS</span>
-        </div>
-        <h3>
-          <span class="lang-no">Vi bygger med dere — dere beholder 100 % av resultatet</span>
-          <span class="lang-en">We build with you — you retain 100% of what we build</span>
-        </h3>
-        <p>
-          <span class="lang-no">Enten du leder en vekstbedrift som trenger operativ kontroll på tvers av systemer, eller er en partner som vil koble oss på konkrete porteføljebedrifter, starter vi konkret og uforpliktende.</span>
-          <span class="lang-en">Whether you lead a growth business needing operational control across systems, or are a partner looking to connect us with specific portfolio businesses, we start concretely and transparently.</span>
-        </p>
-
-        <div class="cta-tracks">
-          <div class="cta-track">
-            <strong>
-              <span class="lang-no">1. For vekstbedrifter — 12-ukers oppstart</span>
-              <span class="lang-en">1. For Growth Businesses — 12-Week Build Sprint</span>
-            </strong>
-            <span class="lang-no">Vi starter med en 60-minutters gjennomgang av deres kildesystemer og viktigste flaskehalser, og definerer ett avgrenset 12-ukers byggeløp med målbar effekt.</span>
-            <span class="lang-en">We begin with a 60-minute review of your source systems and primary bottlenecks, scoping a focused 12-week build sprint with measurable impact.</span>
-          </div>
-
-          <div class="cta-track partner">
-            <strong>
-              <span class="lang-no">2. For partnere — Samarbeid &amp; døråpning</span>
-              <span class="lang-en">2. For Partners — Collaboration &amp; Door-Opening</span>
-            </strong>
-            <span class="lang-no">Vi samarbeider med rådgivere, styremedlemmer og teknologipartnere som ønsker rask gjennomføringskraft på skreddersydde operativsystemer og styringsverktøy hos sine kunder.</span>
-            <span class="lang-en">We collaborate with advisors, board members, and technology partners seeking rapid execution on tailored operating systems and management tools for their clients.</span>
-          </div>
         </div>
       </div>
     </section>
@@ -2121,19 +1852,19 @@ footer.foot {
   <!-- FOOTER -->
   <footer class="foot">
     <div class="lang-no">
-      <strong>DATA WHIP — AI-operativsystem bygget for bedriften · 2026</strong><br>
-      Kilder og eksterne referanser: Norges Bank Investment Management (NBIM, dbt Labs kundecase &amp; Data Engineering Showcase, 2026); Easee (Connected Insights); McKinsey &amp; Company (<em>State of AI</em>, 2026; QuantumBlack, <em>The AI operating system: A new way for CEOs to run the enterprise</em>, oktober 2026); Project Management Institute (PMI); Bent Flyvbjerg (Oxford, <em>How Big Things Get Done</em>).
+      <strong>Data Whip · AI-operativsystem bygget for bedriften · 2026</strong><br>
+      Referansegrunnlag: NBIM (Oljefondet); Easee; Cognizant (Two-in-a-Box); Palantir (Delta + Echo); Cognite; OpenAI &amp; Morgan Stanley; McKinsey QuantumBlack (<em>The AI operating system</em>); Project Management Institute (PMI).
     </div>
     <div class="lang-en">
-      <strong>DATA WHIP — An AI operating system built for your business · 2026</strong><br>
-      Sources and external benchmarks: Norges Bank Investment Management (NBIM, dbt Labs Customer Case &amp; Data Engineering Showcase, 2026); Easee (Connected Insights); McKinsey &amp; Company (<em>State of AI</em>, 2026; QuantumBlack, <em>The AI operating system: A new way for CEOs to run the enterprise</em>, October 2026); Project Management Institute (PMI); Bent Flyvbjerg (Oxford, <em>How Big Things Get Done</em>).
+      <strong>Data Whip · An AI Operating System Built for Businesses · 2026</strong><br>
+      Reference Foundation: NBIM (Norges Bank Investment Management); Easee; Cognizant (Two-in-a-Box); Palantir (Delta + Echo); Cognite; OpenAI &amp; Morgan Stanley; McKinsey QuantumBlack (<em>The AI operating system</em>); Project Management Institute (PMI).
     </div>
   </footer>
 
 </div>
 
 <script>
-(function() {
+(function(){
   var root = document.documentElement;
   var themeBtn = document.getElementById("themeToggle");
   var currentLang = "no";
@@ -2142,234 +1873,155 @@ footer.foot {
   var snowballData = {
     no: [
       {
-        status: "OMRÅDE 01 · ETABLERER KJERNEN",
-        timePill: "Tid til verdi: ~12 uker",
-        reusedPct: 20,
-        newPct: 80,
-        caption: "Første område etablerer kjernen (20 % standard koblinger) som alle neste områder bygger videre på.",
-        nodeSub: ["20 % gjenbruk · ~12 uker", "65 % gjenbruk · ~6 uker", "80 % gjenbruk · ~4 uker", "90 % gjenbruk · ~3 uker"],
+        status: "STEG 01 · ETABLERER GRUNNMUREN",
+        time: "Tid til drift: 8–12 uker",
+        pctLabel: "20 % gjenbruk — etablerer grunnmuren",
+        pct: 20,
         title: "1. Innkjøp & leveranser",
-        col1: "Standard koblinger mot ERP, dokumentarkiv og innboks (20 %) setter opp den felles relasjonsmodellen for leverandører, kontrakter og ordrer.",
-        col2: "Kontrollflate for bestillinger, milepæler, avviksvarsling og løpende oversikt over faktiske bundne priser opp mot estimater.",
-        col3: "Full sporbarhet fra avtale og e-postavklaring til leveranse og faktura, slik at kostnadssprekker og forsinkelser fanges opp tidlig."
+        col1: "ERP-grunndata, leverandørregister, avtalearkiv, ordrebekreftelser og dedikert innboks samles i bedriftens sentrale relasjonsmodell.",
+        col2: "Automatisk kobling av dokumenter til riktig ordre og avtale, samt tidlig varsling ved avvik i pris, volum eller leveringsfrist.",
+        col3: "Full oversikt over bundne forpliktelser mot estimater og endringsordre i sanntid uten manuelle regneark."
       },
       {
-        status: "OMRÅDE 02 · 65 % GJENBRUK",
-        timePill: "Tid til verdi: ~6 uker (50 % raskere)",
-        reusedPct: 65,
-        newPct: 35,
-        caption: "Finans & likviditet gjenbruker 65 % av data- og agentkomponentene som allerede ligger i kjernen.",
-        nodeSub: ["Kjerne etablert", "65 % gjenbruk · ~6 uker", "80 % gjenbruk · ~4 uker", "90 % gjenbruk · ~3 uker"],
+        status: "STEG 02 · UTVIDELSE",
+        time: "Tid til drift: 4–6 uker",
+        pctLabel: "65 % gjenbruk — sanntids likviditetsprognose og avvikskontroll",
+        pct: 65,
         title: "2. Finans & likviditet",
-        col1: "Gjenbruker kontoplan, leverandør- og kunderegister, kontrakter og forpliktelser som allerede er strukturert i det sentrale styringssystemet.",
-        col2: "Rullerende likviditetsprognose, marginanalyse per prosjekt eller enhet, og løpende sammenligning av bundne priser mot budsjett.",
-        col3: "Sanntidsoversikt over kontantstrøm og resultateffekt uten manuell sammenstilling fra spredte regneark."
+        col1: "Gjenbruker kontrakter, betalingsmilepæler, innkjøpsordre og ERP-koblinger som allerede er etablert i den sentrale kjernen.",
+        col2: "Kontantstrøm- og avviksagent kobler bundne operasjonelle forpliktelser direkte mot regnskap og likviditetsbudsjett.",
+        col3: "Rullerende sanntidsprognoser for kontantstrøm og eksponering uten manuell innhenting fra avdelingene."
       },
       {
-        status: "OMRÅDE 03 · 80 % GJENBRUK",
-        timePill: "Tid til verdi: ~4 uker",
-        reusedPct: 80,
-        newPct: 20,
-        caption: "Salg & tilbud gjenbruker 80 % av pris-, kostnads- og marginlogikken i kjernen.",
-        nodeSub: ["Kjerne etablert", "Koblet til kjerne", "80 % gjenbruk · ~4 uker", "90 % gjenbruk · ~3 uker"],
+        status: "STEG 03 · UTVIDELSE",
+        time: "Tid til drift: 3–4 uker",
+        pctLabel: "80 % gjenbruk — kobler tilbudskalkyler og marginer mot faktiske kostnader",
+        pct: 80,
         title: "3. Salg & tilbud",
-        col1: "Gjenbruker historiske enhetskostnader, leverandørpriser, marginregler og kundekontrakter fra det sentrale styringssystemet.",
-        col2: "Tilbudskalkulator, pipeline-styring og automatisk overføring av vunne kontrakter til finans og leveranseplan.",
-        col3: "Mer treffsikker prising i tilbudsfasen og umiddelbar synlighet for økonomi og drift når nye avtaler signeres."
+        col1: "Gjenbruker historiske kalkyler, leverandørpriser, leveransetider, CRM og kundedata fra bedriftens felles datagrunnlag.",
+        col2: "Tilbuds- og marginagent sammenligner nye tilbudskalkyler mot faktiske erfaringskostnader fra gjennomførte leveranser.",
+        col3: "Raskere og mer treffsikre tilbud med betydelig lavere risiko for feilprising og marginlekkasje."
       },
       {
-        status: "OMRÅDE 04 · 90 % GJENBRUK",
-        timePill: "Tid til verdi: ~3 uker",
-        reusedPct: 90,
-        newPct: 10,
-        caption: "Markedsdrift & kapasitet gjenbruker 90 % av kjernemodellen og agentene fra de tre foregående områdene.",
-        nodeSub: ["Kjerne etablert", "Koblet til kjerne", "Koblet til kjerne", "90 % gjenbruk · ~3 uker"],
+        status: "STEG 04 · SKALERING",
+        time: "Tid til drift: 2–3 uker",
+        pctLabel: "90 % gjenbruk — sammenstiller etterspørsel, ressurser og lønnsomhet",
+        pct: 90,
         title: "4. Markedsdrift & kapasitet",
-        col1: "Gjenbruker kunder, kontrakter, ordrelinjer, innkjøpsstatus og budsjettrammer fra de tre foregående forretningsområdene.",
-        col2: "Kapasitets- og bemanningsplanlegging, milepælsoppfølging og tidlig varsling ved flaskehalser i gjennomføringen.",
-        col3: "Helhetlig styring fra innsalg og innkjøp til operativ leveranse på én felles bedriftseid plattform."
+        col1: "Gjenbruker hele ordreboken, leveranseplanen, ressursoversikten og avviksloggen fra de tre første forretningsområdene.",
+        col2: "Kapasitets- og lønnsomhetsagent varsler flaskehalser mellom etterspørsel, bemanning og leveranse i forkant.",
+        col3: "Helhetlig styring av etterspørsel, ressurser og lønnsomhet på tvers av hele bedriften i ett felles system."
       }
     ],
     en: [
       {
-        status: "DOMAIN 01 · ESTABLISHING THE CORE",
-        timePill: "Time to value: ~12 weeks",
-        reusedPct: 20,
-        newPct: 80,
-        caption: "The first domain establishes the core (20% standard connectors) that every subsequent domain builds upon.",
-        nodeSub: ["20% reused · ~12 wks", "65% reused · ~6 wks", "80% reused · ~4 wks", "90% reused · ~3 wks"],
+        status: "STAGE 01 · ESTABLISHING FOUNDATION",
+        time: "Time to live: 8–12 weeks",
+        pctLabel: "20% reuse — establishes the foundation",
+        pct: 20,
         title: "1. Procurement & Delivery",
-        col1: "Standard connectors to ERP, document archive, and inbox (20%) set up the shared relational model for suppliers, contracts, and orders.",
-        col2: "Control workspace for orders, milestones, deviation alerts, and live tracking of actual committed prices against estimates.",
-        col3: "End-to-end traceability from agreement and email clarification to delivery and invoice, catching overruns and delays early."
+        col1: "Core ERP records, supplier directories, contract archives, order confirmations, and a dedicated inbox unify in the central relational model.",
+        col2: "Automated linking of documents to the right order and contract, plus early alerts on price, volume, or delivery date variances.",
+        col3: "Full real-time visibility into committed obligations vs. estimates and change orders without manual spreadsheets."
       },
       {
-        status: "DOMAIN 02 · 65% REUSE",
-        timePill: "Time to value: ~6 weeks (50% faster)",
-        reusedPct: 65,
-        newPct: 35,
-        caption: "Finance & Liquidity reuses 65% of the data and agent components already governed inside the core.",
-        nodeSub: ["Core live", "65% reused · ~6 wks", "80% reused · ~4 wks", "90% reused · ~3 wks"],
+        status: "STAGE 02 · EXPANSION",
+        time: "Time to live: 4–6 weeks",
+        pctLabel: "65% reuse — real-time liquidity forecasting & variance control",
+        pct: 65,
         title: "2. Finance & Liquidity",
-        col1: "Reuses chart of accounts, supplier and customer directories, contracts, and commitments already structured in the central operating system.",
-        col2: "Rolling cash-flow forecast, margin tracking by project or unit, and live comparison of committed prices against budget.",
-        col3: "Real-time visibility into liquidity and P&L impact without manual compilation from disconnected spreadsheets."
+        col1: "Reuses contracts, payment milestones, purchase orders, and ERP connectors already established in the central core.",
+        col2: "Cash-flow and variance agent links committed operational obligations directly into group accounting and liquidity budgets.",
+        col3: "Rolling real-time forecasts for cash flow and financial exposure without manual data collection across departments."
       },
       {
-        status: "DOMAIN 03 · 80% REUSE",
-        timePill: "Time to value: ~4 weeks",
-        reusedPct: 80,
-        newPct: 20,
-        caption: "Sales & Commercial reuses 80% of pricing, cost, and margin logic from the core.",
-        nodeSub: ["Core live", "Linked to core", "80% reused · ~4 wks", "90% reused · ~3 wks"],
+        status: "STAGE 03 · EXPANSION",
+        time: "Time to live: 3–4 weeks",
+        pctLabel: "80% reuse — links commercial quotes & margins to actual costs",
+        pct: 80,
         title: "3. Sales & Commercial",
-        col1: "Reuses historical unit costs, supplier rates, margin rules, and customer contracts governed in the central operating system.",
-        col2: "Bid pricing calculator, pipeline governance, and automatic handoff of won contracts into finance and delivery schedules.",
-        col3: "Sharper bid pricing and immediate visibility for finance and operations the moment new agreements are signed."
+        col1: "Reuses historical cost breakdowns, supplier pricing, lead times, CRM, and customer records from the shared data foundation.",
+        col2: "Quoting and margin agent benchmarks new commercial proposals against verified actual costs from completed deliveries.",
+        col3: "Faster, higher-accuracy proposals with dramatically lower risk of mispricing and margin leakage."
       },
       {
-        status: "DOMAIN 04 · 90% REUSE",
-        timePill: "Time to value: ~3 weeks",
-        reusedPct: 90,
-        newPct: 10,
-        caption: "Operations & Capacity reuses 90% of the core data model and agents from the three prior domains.",
-        nodeSub: ["Core live", "Linked to core", "Linked to core", "90% reused · ~3 wks"],
+        status: "STAGE 04 · SCALING",
+        time: "Time to live: 2–3 weeks",
+        pctLabel: "90% reuse — aligns demand, resources & profitability",
+        pct: 90,
         title: "4. Operations & Capacity",
-        col1: "Reuses customers, contracts, order lines, procurement status, and budget guardrails from the three prior business domains.",
-        col2: "Resource and capacity planning, milestone tracking, and early alerts when bottlenecks emerge in execution.",
-        col3: "End-to-end operational governance from commercial bid and procurement to delivery on one unified business-owned platform."
+        col1: "Reuses the full order book, delivery schedule, resource map, and deviation log from the first three business domains.",
+        col2: "Capacity and profitability agent flags bottlenecks across demand, staffing, and delivery ahead of time.",
+        col3: "End-to-end alignment of demand, resources, and profitability across the entire business in one shared system."
       }
     ]
   };
 
   var svgLabels = {
     no: {
-      pageTitle: "Data Whip — AI-operativsystem bygget for bedriften",
-      archL3K: "B // DESENTRALISERTE STYRINGSVERKTØY PER FORRETNINGSOMRÅDE",
-      archD1T: "Innkjøp & leveranser",
-      archD1S: "Ordrer, avtaler, faktiske priser",
-      archD2T: "Finans & likviditet",
-      archD2S: "Likviditet, marginer, prognoser",
-      archD3T: "Salg & tilbud",
-      archD3S: "Tilbud, kontrakter, kundeverdi",
-      archD4T: "Markedsdrift & kapasitet",
-      archD4S: "Kapasitet, leveranseflyt, kvalitet",
-      archL2K: "A // DATA WHIP SENTRALT STYRINGSSYSTEM (SEMANTISK KJERNE & AI-ORKESTRERING)",
-      archL2T: "Bedriftseid datamodell, styrte definisjoner, AI-agenter og eksakte beregninger",
-      archL2S: "«Ei konteksten; lei eller bytt ut teknologien»",
-      archL1K: "EKSISTERENDE KILDER (DATA BLIR LIGGENDE DER DE ER)",
-      archL1T: "ERP  ·  CRM  ·  Filer & dokumenter  ·  E-post & innboks",
-      nodeTitles: ["1. Innkjøp & lev.", "2. Finans", "3. Salg & tilbud", "4. Markedsdrift"],
-      reusedPrefix: "Gjenbrukte data- & agentkomponenter: ",
-      newPrefix: "Ny domene- og kjernemodellering: ",
-      sbLbl1: "Gjenbrukt fra kjernen",
-      sbLbl2: "Bygges spesifikt for området",
-      sbLbl3: "Operativ effekt",
-      duoTechT: "Teknologiske produkter & data",
-      duoTech1: "Dataingeniørkunst",
-      duoTech2: "Semantisk modell",
-      duoTech3: "Skreddersydde verktøy",
-      duoTech4: "AI-agenter & innboks",
-      duoHumT: "Selskapsbygging & forankring",
-      duoHum1: "Strategisk forståelse",
-      duoHum2: "Empatisk oversettelse",
-      duoHum3: "Daglig trening i bruk",
-      duoHum4: "Forankring i ledelse/styre",
-      duoCenter: "Bedriftens fagteam & eierskap",
-      duoArcTop: "Skreddersydde styringsverktøy",
-      duoArcBot: "Daglig bruk, innsikt & snøballeffekt"
+      pageTitle: "Data Whip — AI-operativsystem for bedrifter",
+      duoTechEye: "01 // TEKNISK BYGGING",
+      duoTechT: "Teknisk grunnmur & AI-bygging",
+      duoTech1: "• Samler ERP, filer og e-post",
+      duoTech2: "• Én felles semantisk datamodell",
+      duoTech3: "• Skreddersydde domeneverktøy",
+      duoTech4: "• AI-agenter som fanger avvik",
+      duoHumEye: "02 // MENNESKELIG FORANKRING",
+      duoHumT: "Menneskelig forankring & trening",
+      duoHum1: "• Bygger rundt reell arbeidsflyt",
+      duoHum2: "• Tett oppfølging av fagledere",
+      duoHum3: "• Teamet retter avvikene selv",
+      duoHum4: "• Varig eierskap uten konsulenter",
+      duoCenter1: "Duoen + Fagteamet",
+      duoCenter2: "Felles språk & eierskap",
+      duoArcTop: "Bedre styringsverktøy →",
+      duoArcBot: "← Bruk, eierskap og snøballeffekt",
+      sbLbl1: "Datagrunnlag & koblinger",
+      sbLbl2: "Styringsverktøy & AI-agenter",
+      sbLbl3: "Operativ effekt"
     },
     en: {
-      pageTitle: "Data Whip — An AI operating system built for your business",
-      archL3K: "B // DECENTRALIZED MANAGEMENT TOOLS PER BUSINESS DOMAIN",
-      archD1T: "Procurement & Delivery",
-      archD1S: "Orders, agreements, actual prices",
-      archD2T: "Finance & Liquidity",
-      archD2S: "Liquidity, margins, forecasts",
-      archD3T: "Sales & Commercial",
-      archD3S: "Bidding, contracts, customer value",
-      archD4T: "Operations & Capacity",
-      archD4S: "Capacity, delivery flow, quality",
-      archL2K: "A // DATA WHIP CENTRAL OPERATING SYSTEM (SEMANTIC CORE & AI ORCHESTRATION)",
-      archL2T: "Business-owned data model, governed definitions, AI agents, and exact calculations",
-      archL2S: "\"Own the context; rent or replace the technology\"",
-      archL1K: "EXISTING SOURCES (DATA STAYS WHERE IT IS)",
-      archL1T: "ERP  ·  CRM  ·  Files & documents  ·  Email & inbox",
-      nodeTitles: ["1. Procurement", "2. Finance", "3. Commercial", "4. Operations"],
-      reusedPrefix: "Reused data & agent components: ",
-      newPrefix: "New domain & core modeling: ",
-      sbLbl1: "Reused from core",
-      sbLbl2: "Built specifically for domain",
-      sbLbl3: "Operational impact",
-      duoTechT: "Tech Products & Data Engineering",
-      duoTech1: "Data engineering",
-      duoTech2: "Semantic foundation",
-      duoTech3: "Tailored management tools",
-      duoTech4: "AI agents & inbox",
-      duoHumT: "Company-Building & Anchoring",
-      duoHum1: "Strategic understanding",
-      duoHum2: "Empathetic translation",
-      duoHum3: "Daily hands-on coaching",
-      duoHum4: "Leadership & board alignment",
-      duoCenter: "Your Domain Team & Ownership",
-      duoArcTop: "Tailored management tools",
-      duoArcBot: "Daily adoption, insight & snowball effect"
+      pageTitle: "Data Whip — An AI operating system for businesses",
+      duoTechEye: "01 // TECHNICAL BUILD",
+      duoTechT: "Technical Foundation & AI Build",
+      duoTech1: "• Connects ERP, files & email",
+      duoTech2: "• Single semantic data model",
+      duoTech3: "• Tailored domain control tools",
+      duoTech4: "• AI agents catching anomalies",
+      duoHumEye: "02 // HUMAN ADOPTION",
+      duoHumT: "Human Adoption & Coaching",
+      duoHum1: "• Built around real workflows",
+      duoHum2: "• Close coaching of domain leads",
+      duoHum3: "• Teams resolve anomalies themselves",
+      duoHum4: "• Lasting ownership without consultants",
+      duoCenter1: "The Duo + Domain Team",
+      duoCenter2: "Shared language & ownership",
+      duoArcTop: "Better control tools →",
+      duoArcBot: "← Adoption, ownership & snowball effect",
+      sbLbl1: "Data foundation & connectors",
+      sbLbl2: "Control tools & AI agents",
+      sbLbl3: "Operational impact"
     }
   };
 
   function renderSnowball(idx) {
     currentSb = idx;
     var item = snowballData[currentLang][idx];
-    var dict = svgLabels[currentLang];
-
     document.getElementById("sbStatus").textContent = item.status;
-    document.getElementById("sbTimePill").textContent = item.timePill;
+    document.getElementById("sbTime").textContent = item.time;
+    document.getElementById("sbPctLabel").textContent = item.pctLabel;
     document.getElementById("sbTitle").textContent = item.title;
     document.getElementById("sbCol1").textContent = item.col1;
     document.getElementById("sbCol2").textContent = item.col2;
     document.getElementById("sbCol3").textContent = item.col3;
-    document.getElementById("sbGraphCaption").textContent = item.caption;
 
-    document.getElementById("sbReusedLabel").textContent = dict.reusedPrefix + item.reusedPct + " %";
-    document.getElementById("sbNewLabel").textContent = dict.newPrefix + item.newPct + " %";
-    document.getElementById("sbBarReused").style.width = item.reusedPct + "%";
-    document.getElementById("sbBarNew").style.width = item.newPct + "%";
+    var barFill = document.getElementById("sbBarFill");
+    var barTrack = document.getElementById("sbProgressBar");
+    if (barFill) barFill.style.width = item.pct + "%";
+    if (barTrack) barTrack.setAttribute("aria-valuenow", String(item.pct));
 
-    document.querySelectorAll(".sb-tab").forEach(function(btn) {
+    document.querySelectorAll(".sb-tab").forEach(function(btn){
       btn.setAttribute("aria-pressed", Number(btn.dataset.sb) === idx ? "true" : "false");
-    });
-
-    for (var i = 0; i < 4; i++) {
-      var nodeGroup = document.getElementById("node-" + i);
-      var rect = nodeGroup.querySelector("rect");
-      var tEl = document.getElementById("node-" + i + "-t");
-      var sEl = document.getElementById("node-" + i + "-s");
-      sEl.textContent = item.nodeSub[i];
-
-      if (i === idx) {
-        rect.setAttribute("fill", "var(--primary)");
-        rect.setAttribute("stroke", "var(--primary)");
-        tEl.setAttribute("fill", "var(--primary-fg)");
-        sEl.setAttribute("fill", "var(--primary-fg)");
-      } else if (i < idx) {
-        rect.setAttribute("fill", "var(--primary-soft)");
-        rect.setAttribute("stroke", "var(--primary)");
-        tEl.setAttribute("fill", "var(--fg)");
-        sEl.setAttribute("fill", "var(--primary)");
-      } else {
-        rect.setAttribute("fill", "var(--surface)");
-        rect.setAttribute("stroke", "var(--line)");
-        tEl.setAttribute("fill", "var(--muted)");
-        sEl.setAttribute("fill", "var(--muted)");
-      }
-    }
-
-    var edges = ["edge-1-2", "edge-2-3", "edge-3-4"];
-    edges.forEach(function(edgeId, eIdx) {
-      var edgeEl = document.getElementById(edgeId);
-      if (edgeEl) {
-        edgeEl.setAttribute("stroke", eIdx < idx ? "var(--primary)" : "var(--line)");
-      }
     });
   }
 
@@ -2378,84 +2030,68 @@ footer.foot {
     currentLang = lang;
     root.setAttribute("lang", lang);
     root.setAttribute("data-lang", lang);
-    try { localStorage.setItem("dw_bespoke_lang", lang); } catch (e) {}
+    try { localStorage.setItem("dw_duo_lang", lang); } catch (e) {}
 
-    document.querySelectorAll("[data-set-lang]").forEach(function(btn) {
+    document.querySelectorAll("[data-set-lang]").forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.dataset.setLang === lang ? "true" : "false");
     });
 
     var dict = svgLabels[lang];
     document.title = dict.pageTitle;
     var idMap = {
-      "arch-l3-k": dict.archL3K,
-      "arch-d1-t": dict.archD1T,
-      "arch-d1-s": dict.archD1S,
-      "arch-d2-t": dict.archD2T,
-      "arch-d2-s": dict.archD2S,
-      "arch-d3-t": dict.archD3T,
-      "arch-d3-s": dict.archD3S,
-      "arch-d4-t": dict.archD4T,
-      "arch-d4-s": dict.archD4S,
-      "arch-l2-k": dict.archL2K,
-      "arch-l2-t": dict.archL2T,
-      "arch-l2-s": dict.archL2S,
-      "arch-l1-k": dict.archL1K,
-      "arch-l1-t": dict.archL1T,
-      "sbLbl1": dict.sbLbl1,
-      "sbLbl2": dict.sbLbl2,
-      "sbLbl3": dict.sbLbl3,
+      "duo-tech-eye": dict.duoTechEye,
       "duo-tech-t": dict.duoTechT,
       "duo-tech-1": dict.duoTech1,
       "duo-tech-2": dict.duoTech2,
       "duo-tech-3": dict.duoTech3,
       "duo-tech-4": dict.duoTech4,
+      "duo-hum-eye": dict.duoHumEye,
       "duo-hum-t": dict.duoHumT,
       "duo-hum-1": dict.duoHum1,
       "duo-hum-2": dict.duoHum2,
       "duo-hum-3": dict.duoHum3,
       "duo-hum-4": dict.duoHum4,
-      "duo-center": dict.duoCenter,
+      "duo-center-1": dict.duoCenter1,
+      "duo-center-2": dict.duoCenter2,
       "duo-arc-top": dict.duoArcTop,
-      "duo-arc-bot": dict.duoArcBot
+      "duo-arc-bot": dict.duoArcBot,
+      "sbLbl1": dict.sbLbl1,
+      "sbLbl2": dict.sbLbl2,
+      "sbLbl3": dict.sbLbl3
     };
-    Object.keys(idMap).forEach(function(id) {
+    Object.keys(idMap).forEach(function(id){
       var el = document.getElementById(id);
       if (el) el.textContent = idMap[id];
     });
 
-    for (var i = 0; i < 4; i++) {
-      var nTitle = document.getElementById("node-" + i + "-t");
-      if (nTitle) nTitle.textContent = dict.nodeTitles[i];
-    }
-
     renderSnowball(currentSb);
   }
 
-  document.querySelectorAll("[data-set-lang]").forEach(function(btn) {
-    btn.addEventListener("click", function() {
+  document.querySelectorAll("[data-set-lang]").forEach(function(btn){
+    btn.addEventListener("click", function(){
       setLang(btn.dataset.setLang);
     });
   });
 
-  document.querySelectorAll(".sb-tab").forEach(function(btn) {
-    btn.addEventListener("click", function() {
+  document.querySelectorAll(".sb-tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
       renderSnowball(Number(btn.dataset.sb));
     });
   });
 
-  themeBtn.addEventListener("click", function() {
+  themeBtn.addEventListener("click", function(){
     var cur = root.getAttribute("data-theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     var next = (cur === "dark" || (!cur && prefersDark)) ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("dw_bespoke_theme", next); } catch (e) {}
+    try { localStorage.setItem("dw_duo_theme", next); } catch (e) {}
   });
 
   var savedLang = "no";
   var savedTheme = null;
   try {
-    savedLang = localStorage.getItem("dw_bespoke_lang") || "no";
-    savedTheme = localStorage.getItem("dw_bespoke_theme");
+    savedLang = localStorage.getItem("dw_duo_lang") || "no";
+    savedTheme = localStorage.getItem("dw_duo_theme");
   } catch (e) {}
 
   if (savedTheme === "light" || savedTheme === "dark") {
@@ -2466,4 +2102,3 @@ footer.foot {
 </script>
 </body>
 </html>
-```
